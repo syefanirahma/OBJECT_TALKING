@@ -79,7 +79,24 @@
         }
     </style>
 </head>
-<body class="bg-pink-50 dark:bg-slate-900 text-pink-900 dark:text-pink-100 transition-colors duration-300 min-h-screen">
+<body class="bg-pink-50 dark:bg-slate-900 text-pink-900 dark:text-pink-100 transition-colors duration-300 min-h-screen relative">
+
+    <!-- MAGIC IDEAS MODAL -->
+    <div id="magicIdeasModal" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 p-4">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-lg rounded-3xl shadow-2xl border border-pink-200 dark:border-slate-700 transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]">
+            <div class="p-5 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center bg-pink-50 dark:bg-slate-800/80 rounded-t-3xl">
+                <h3 class="text-lg font-black text-pink-600 dark:text-pink-400 flex items-center gap-2 uppercase tracking-wide">
+                    ✨ 10 Ide Konten Viral (POV)
+                </h3>
+                <button onclick="closeMagicIdeas()" class="p-2 bg-slate-200 dark:bg-slate-700 rounded-full text-slate-500 dark:text-slate-300 hover:bg-pink-200 dark:hover:bg-pink-900 hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-3" id="magicIdeasContainer">
+                <!-- Ideas will be injected here via JS -->
+            </div>
+        </div>
+    </div>
 
     <div id="mainOverlay" class="fixed inset-0 z-40 bg-pink-50/70 dark:bg-slate-900/80 backdrop-blur-sm transition-all duration-500 flex flex-col items-center justify-center pt-16">
         <div class="text-center animate-pulse flex flex-col items-center">
@@ -138,9 +155,14 @@
                     
                     <form id="mainForm" class="space-y-4">
                         <div>
-                            <label class="block text-[16px] font-black mb-1 uppercase text-pink-700 dark:text-pink-300 tracking-wide">OBJEK / INSTRUKSI KARAKTER <span class="text-red-500">*</span></label>
+                            <div class="flex justify-between items-end mb-1">
+                                <label class="block text-[16px] font-black uppercase text-pink-700 dark:text-pink-300 tracking-wide">OBJEK / INSTRUKSI <span class="text-red-500">*</span></label>
+                                <button type="button" onclick="openMagicIdeas()" class="flex items-center gap-1 bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 text-white text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-wider transition-all transform hover:scale-105 shadow-sm">
+                                    ✨ MAGIC IDEAS
+                                </button>
+                            </div>
                             <textarea id="inputObject" required rows="3" placeholder='Cth: "Jam weker tua yang selalu kesiangan dan ingin bisa bernyanyi"' class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-pink-50/50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold text-[15px] resize-none"></textarea>
-                            <p class="text-[12px] text-pink-600 dark:text-pink-400 mt-1 font-bold italic">*Bebas tulis POV, benda, atau skenario aksinya!</p>
+                            <p class="text-[12px] text-pink-600 dark:text-pink-400 mt-1 font-bold italic">*Bebas tulis benda & instruksinya! AI otomatis menjadikannya hidup.</p>
                         </div>
 
                         <div>
@@ -211,7 +233,8 @@
                 <div class="bg-pink-100 dark:bg-slate-800 p-4 rounded-2xl border border-pink-200 dark:border-slate-700 text-[14px] leading-relaxed animate-pulse">
                     <h4 class="font-bold mb-1 text-pink-700 dark:text-pink-300 uppercase">PRO TIPS:</h4>
                     <ul class="list-disc pl-5 text-pink-600 dark:text-pink-400 font-bold space-y-1">
-                        <li>Ketik kalimat instruksi POV lengkap (misal: <b>"POV bakteri di kuku yang terkena salep"</b>), AI akan meraciknya jadi sudut pandang mikroskopik!</li>
+                        <li>Ketik kalimat instruksi lengkap (misal: <b>"buku tua yang ingin bisa terbang"</b>), AI akan meraciknya jadi karakter unik!</li>
+                        <li>Gunakan kata <b>"banyak"</b> atau <b>"sekumpulan"</b> untuk karakter grup.</li>
                     </ul>
                 </div>
             </div>
@@ -235,7 +258,7 @@
                         <div class="h-full flex flex-col items-center justify-center text-pink-300 dark:text-slate-500 opacity-60 py-20 text-center">
                             <svg class="w-16 h-16 mb-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
                             <p class="text-[18px] font-bold">Belum Ada Naskah.</p>
-                            <p class="text-[16px]">Ketik instruksi objek/skenario POV, nyalakan Power, lalu klik Generate! 😊</p>
+                            <p class="text-[16px]">Ketik instruksi objek, nyalakan Power, lalu klik Generate! 😊</p>
                         </div>
                     </div>
 
@@ -316,6 +339,7 @@
             }
         }
 
+        // Theme Toggle
         const html = document.documentElement;
         const themeToggle = document.getElementById('themeToggle');
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -328,6 +352,7 @@
             localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
         });
 
+        // Power (On/Off) Toggle
         const powerToggle = document.getElementById('powerToggle');
         const mainOverlay = document.getElementById('mainOverlay');
         let isAiOn = false;
@@ -362,6 +387,51 @@
         sceneInput.addEventListener('input', e => { document.getElementById('sceneCountDisplay').textContent = e.target.value; });
 
         // ===============================
+        // ✨ MAGIC IDEAS LOGIC
+        // ===============================
+        const magicIdeas = [
+            { obj: "Sikat gigi tua yang bulunya sudah mekar dan ingin pensiun", emo: "Sedih + Di gelas kumur berkerak" },
+            { obj: "Koin receh nyempil di sofa yang punya mimpi besar beli dunia", emo: "Lucu + Terselip di bantal sofa" },
+            { obj: "Kacamata minus tebal yang pusing karena pemiliknya suka baca di gelap", emo: "Marah + Di atas meja belajar" },
+            { obj: "Bakteri jahat di gigi yang panik melihat sikat gigi raksasa", emo: "Ketakutan + Menempel di karang gigi" },
+            { obj: "Sepatu sebelah kiri yang kehilangan pasangannya dan mencari kemana-mana", emo: "Sedih + Di bawah kasur kotor" },
+            { obj: "Panci gosong yang marah-marah karena selalu dipakai buat masak mie instan", emo: "Lucu + Di atas kompor menyala" },
+            { obj: "Jas hujan di dalam jok motor yang pengap dan ingin melihat indahnya hujan", emo: "Sedih + Di dalam jok motor gelap" },
+            { obj: "Earphone kusut yang suka bernyanyi tapi suaranya cempreng sebelah", emo: "Bahagia + Tergeletak di lantai kamarmu" },
+            { obj: "Baterai remote TV yang sekarat tapi terus dipukul-pukul oleh pemiliknya", emo: "Takut + Di dalam remote retak" },
+            { obj: "Penghapus karet yang sedih karena badannya makin lama makin habis", emo: "Sedih + Di tempat pensil usang" }
+        ];
+
+        function openMagicIdeas() {
+            const container = document.getElementById('magicIdeasContainer');
+            container.innerHTML = '';
+            magicIdeas.forEach((idea, index) => {
+                container.innerHTML += `
+                    <div onclick="useMagicIdea('${idea.obj}', '${idea.emo}')" class="p-3 bg-white dark:bg-slate-700/50 border border-pink-100 dark:border-slate-600 rounded-xl cursor-pointer hover:bg-pink-50 dark:hover:bg-slate-600 transition-colors group flex flex-col">
+                        <span class="text-[13px] font-black text-pink-700 dark:text-pink-300 mb-1 group-hover:text-pink-500">${index + 1}. ${idea.obj}</span>
+                        <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Mood: ${idea.emo}</span>
+                    </div>
+                `;
+            });
+            const modal = document.getElementById('magicIdeasModal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('div').classList.remove('scale-95');
+        }
+
+        function closeMagicIdeas() {
+            const modal = document.getElementById('magicIdeasModal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('div').classList.add('scale-95');
+        }
+
+        function useMagicIdea(objText, emoText) {
+            document.getElementById('inputObject').value = objText;
+            document.getElementById('inputEmotion').value = emoText;
+            closeMagicIdeas();
+            showToast("✨ Magic Idea Berhasil Disalin!");
+        }
+
+        // ===============================
         // 🔥 ENGLISH ENFORCER (ANTI BOCOR)
         // ===============================
         function enforceEnglishOnly(text) {
@@ -378,27 +448,48 @@
             return result.replace(/\s+/g, ' ').trim();
         }
 
-        // ===============================
-        // 🔥 VALIDATOR (DEBUG MODE)
-        // ===============================
         function validateEnglish(text) {
             const hasIndo = /(yang|dan|di|ke|dari|aku|kamu|ini|itu)/i.test(text);
-            if (hasIndo) {
-                console.warn("⚠️ Indonesian detected in prompt:", text);
-            }
+            if (hasIndo) console.warn("⚠️ Indonesian detected in prompt:", text);
         }
 
+        // ===============================
+        // 🚀 MASTER AI LOGIC
+        // ===============================
         function generateProceduralAI(obj, emoLoc, style, ratio, lang, baseScenes) {
             const rawObj = obj.toLowerCase();
             const rawEmoLoc = emoLoc.toLowerCase();
             
-            // 0. PLURALITY DETECTION (Singular vs Plural)
+            // 0. PLURALITY & POV DETECTION
             let isPlural = /([a-z]+)-\1/.test(rawObj) || /\b(beberapa|banyak|kumpulan|tumpukan|sekelompok|para)\b/.test(rawObj);
             let isPOV = /\bpov\b/i.test(rawObj) || /\bpov\b/i.test(rawEmoLoc);
 
             // 1. UNIVERSAL INSTRUCTION PARSER & SMART GRAMMAR TRANSLATOR
             const phrasesDict = {
-                // Actions & Abilities (Universal Parsing)
+                // Magic Ideas Specific & Actions
+                "bulunya sudah mekar": "with splayed bristles",
+                "ingin pensiun": "wants to retire",
+                "gelas kumur berkerak": "crusty rinse cup",
+                "punya mimpi besar beli dunia": "has big dreams of buying the world",
+                "terselip di bantal sofa": "tucked between sofa cushions",
+                "nyempil di sofa": "hidden in the sofa",
+                "pusing karena pemiliknya suka baca di gelap": "dizzy because its owner likes reading in the dark",
+                "meja belajar": "study desk",
+                "bakteri jahat di gigi": "evil tooth bacteria",
+                "panik melihat sikat gigi raksasa": "panicking seeing a giant toothbrush",
+                "karang gigi": "dental plaque",
+                "kehilangan pasangannya": "lost its pair",
+                "mencari kemana-mana": "searching everywhere",
+                "kasur kotor": "dirty mattress",
+                "selalu dipakai buat masak mie instan": "always used to cook instant noodles",
+                "kompor menyala": "lit stove",
+                "indahnya hujan": "the beauty of rain",
+                "suaranya cempreng sebelah": "sounds tinny on one side",
+                "tergeletak di lantai kamarmu": "lying on your bedroom floor",
+                "terus dipukul-pukul oleh pemiliknya": "keeps getting hit by its owner",
+                "remote retak": "cracked remote",
+                "badannya makin lama makin habis": "body is slowly wearing away",
+                "tempat pensil usang": "old pencil case",
                 "ingin bisa terbang": "wants to be able to fly",
                 "ingin terbang": "wants to fly",
                 "bisa terbang": "capable of flying",
@@ -409,11 +500,11 @@
                 "bisa berjalan": "capable of walking",
                 "selalu terlambat": "that is always late",
                 "selalu kesiangan": "that always oversleeps",
-                "yang bisa": "that can",
+                "ingin melihat": "wants to see",
                 "ingin menjadi": "wants to become",
                 "ingin": "wants to",
                 
-                // Micro-Scenarios
+                // Micro-Scenarios & Actions
                 "terkena obat salep": "getting splashed by a massive drop of medical ointment",
                 "terkena salep": "getting hit by medical ointment",
                 "terkena air": "getting washed away by a giant wave of water",
@@ -435,14 +526,26 @@
                 "boneka beruang memakai kostum cute yang abandoned by its owner": "plush doll bear wearing cute costume that is abandoned by its owner",
                 "ditinggal pemiliknya": "abandoned by its owner",
                 "ditinggalkan pemiliknya": "abandoned by its owner",
+                "sikat gigi tua": "old toothbrush",
+                "sikat gigi raksasa": "giant toothbrush",
+                "koin receh": "small coin",
+                "penghapus karet": "rubber eraser",
+                "kacamata minus tebal": "thick prescription glasses",
+                "bakteri jahat": "evil bacteria",
+                "sepatu sebelah kiri": "left shoe",
+                "panci gosong": "burnt pot",
+                "jas hujan": "raincoat",
+                "earphone kusut": "tangled earphone",
+                "baterai remote tv": "tv remote battery",
+                "baterai remote": "remote battery",
+                
+                // Stopwords to prevent bad grammar
                 "yang sudah rusak": "that is broken",
                 "sudah rusak": "broken",
                 "yang rusak": "broken",
                 "yang sudah usang": "that is worn out",
                 "sudah usang": "worn out",
                 "yang usang": "worn out",
-                
-                // Stopwords to prevent bad grammar
                 "yang sudah": "that is",
                 "yang telah": "that has",
                 "sudah": "",
@@ -463,75 +566,70 @@
                 "weker": "alarm", "buku": "book", "tua": "old", "mobil": "car", "mainan": "toy", "gelas": "glass",
                 "piring": "plate", "baju": "shirt", "celana": "pants", "topi": "hat", "tas": "bag", "pensil": "pencil", 
                 "pulpen": "pen", "kertas": "paper", "botol": "bottle", "plastik": "plastic", "kunci": "key", 
-                "pintu": "door", "jendela": "window",
+                "pintu": "door", "jendela": "window", "sofa": "sofa", "bantal": "pillow", "motor": "motorcycle",
                 
                 // Actions & Descriptions
                 "memakai": "wearing", "kostum": "costume", "lucu": "cute", "kotor": "dirty", "gelap": "dark",
                 "bernyanyi": "sing", "terbang": "fly", "berjalan": "walk", "berbicara": "speak", "menari": "dance",
                 "melompat": "jump", "menangis": "cry", "bergerak": "move", "bisa": "can", "selalu": "always",
+                "sekarat": "dying", "pengap": "stuffy",
                 
                 // Absolute locations
                 "lemari": "wardrobe", "ruang": "room", "gudang": "warehouse", "meja": "table", "rak": "shelf", "dapur": "kitchen"
             };
 
+            // VERB/PREFIX Protection Layer
+            const prefixVerbs = {
+                "ditinggal": "abandoned", "ditinggalkan": "abandoned", "dibuang": "thrown away", 
+                "diserang": "attacked by", "dibersihkan": "cleaned", "dipakai": "worn", 
+                "disimpan": "stored", "dilupakan": "forgotten", "dilempar": "thrown"
+            };
+
             function translateToPromptTokens(text) {
                 let txt = text.toLowerCase();
                 
-                // Intelligent Prefix Splitter
+                for(let key in prefixVerbs) {
+                    txt = txt.replace(new RegExp("\\b" + key + "\\b", "g"), prefixVerbs[key]);
+                }
+                
                 txt = txt.replace(/\bdi([a-z]+)\b/g, "in $1");
                 txt = txt.replace(/\bke([a-z]+)\b/g, "to $1");
                 
-                // Replace full phrases first (Grammar & Action fixing)
                 let sortedPhrases = Object.keys(phrasesDict).sort((a, b) => b.length - a.length);
                 for(let key of sortedPhrases) {
                     let regex = new RegExp("\\b" + key + "\\b", "g");
                     txt = txt.replace(regex, phrasesDict[key]);
                 }
 
-                // Replace using word dictionary
                 let sortedDictKeys = Object.keys(dict).sort((a, b) => b.length - a.length);
                 for(let key of sortedDictKeys) {
                     let regex = new RegExp("\\b" + key + "\\b", "g");
                     txt = txt.replace(regex, dict[key]);
                 }
                 
-                // Clean up multiple spaces
-                txt = txt.replace(/\s+/g, ' ').trim();
-                return txt;
+                return txt.replace(/\s+/g, ' ').trim();
             }
 
-            // Parsing Object & Emotion
             let objToken = translateToPromptTokens(rawObj);
-            
-            // 🧹 APPLY ENGLISH ENFORCER
             objToken = enforceEnglishOnly(objToken);
             validateEnglish(objToken);
-
-            // FIX DOUBLE WORD BUG
-            objToken = objToken
-                .replace(/in in /g, "in ")
-                .replace(/a group of a group of/g, "a group of");
+            objToken = objToken.replace(/in in /g, "in ").replace(/a group of a group of/g, "a group of");
             
             let parts = rawEmoLoc.split('+').map(s => s.trim());
             let emotionStr = parts[0] || "";
             let locationStr = parts[1] || "";
             
-            // Clean Prepositions from location
             locationStr = locationStr.replace(/\b(di|pada|dalam|luar|ke|dari)\b/g, '').trim();
             locationStr = locationStr.replace(/\bdi([a-z]+)\b/g, "$1"); 
             
             let locToken = translateToPromptTokens(locationStr);
-            
-            // 🧹 APPLY ENGLISH ENFORCER ON LOCATION
             locToken = enforceEnglishOnly(locToken);
             validateEnglish(locToken);
 
-            let isMicroscopic = /\b(bacteria|fungus|germ|virus)\b/.test(objToken);
+            let isMicroscopic = /\b(bacteria|fungus|germ|virus)\b/.test(objToken) || isPOV;
 
             if(!locToken) locToken = isMicroscopic ? "cellular biological surface" : "isolated";
             if(!locToken.startsWith("in ") && !locToken.startsWith("on ")) locToken = "in " + locToken;
-            
-            // Fix double preposition in location
             locToken = locToken.replace(/in in /g, "in ");
 
             // Emotional Parsing
@@ -541,7 +639,7 @@
             let isScared = emotionStr.includes("takut") || emotionStr.includes("seram") || emotionStr.includes("merinding");
             let isFunny = emotionStr.includes("lucu") || emotionStr.includes("kocak") || emotionStr.includes("imut") || emotionStr.includes("ngambek");
 
-            // 2. FACIAL EXPRESSION MAPPING
+            // 2. FACIAL EXPRESSION MAPPING (Family Friendly)
             let facialExpression = "a neutral expressive face";
             if (isSad) facialExpression = "a downturned mouth, droopy furrowed brows, teary glossy eyes, and a highly melancholic facial posture";
             else if (isFunny) facialExpression = "an exaggerated comical pout, comically furrowed brows (angry but incredibly adorable), and wide hilarious eyes";
@@ -553,17 +651,20 @@
             let mouthPronoun = isPlural ? "Their mouths move" : "The mouth moves";
 
             // 3. MASTER CHARACTER PROMPT
-            let masterCharacterPrompt = `a semi-realistic anthropomorphic ${objToken} magically brought to life, retaining its natural physical textures but featuring organically blended, highly detailed human-like expressive eyes and a speaking mouth suitable for educational POV storytelling`;
-            if (isPlural) masterCharacterPrompt = `a dynamic group of semi-realistic anthropomorphic ${objToken} magically brought to life, retaining their natural physical textures, each having organically blended, highly detailed human-like expressive eyes and speaking mouths suitable for educational POV storytelling`;
+            let masterCharacterPrompt = `an anthropomorphic ${objToken} magically brought to life with highly detailed human-like expressive eyes and a speaking mouth`;
+            if (isPlural) masterCharacterPrompt = `a dynamic group of anthropomorphic ${objToken} magically brought to life, each having highly detailed human-like expressive eyes and speaking mouths`;
             if (isPOV) masterCharacterPrompt = `Point of View (POV) shot focusing on ${masterCharacterPrompt}`;
+            if (style !== "None" && style.includes("SemiRealistic")) masterCharacterPrompt = `${masterCharacterPrompt}, retaining its natural physical textures but organically blended for educational POV storytelling`;
 
             // 4. STYLE & RATIO
-            let stylePrompt = "ultra-detailed, semi-realistic educational aesthetic, preserving natural material textures";
+            let stylePrompt = "ultra-detailed, photorealistic masterpiece";
             if(style !== "None") {
                 if(style.includes("Pixar")) stylePrompt = "3D Pixar animation style, Disney aesthetic, expressive cute character design, highly detailed 3D render, vibrant soft shading";
-                else if(style.includes("Clay")) stylePrompt = "Claymation style, tactile stop-motion aesthetic, fingerprint textures on clay, warm studio lighting";
+                else if(style.includes("Clay") || style.includes("Arugumi")) stylePrompt = "Claymation style, tactile stop-motion aesthetic, fingerprint textures on clay, warm studio lighting";
                 else if(style.includes("Chibi")) stylePrompt = "3D Chibi Kawaii anime style, big expressive eyes, cute miniature proportions, soft pastel 3D render";
-                else if(style.includes("HyperRealistic")) stylePrompt = "Unreal Engine 5 render, hyper-realistic, 8k resolution, raytracing, cinematic masterpiece";
+                else if(style.includes("HyperRealistic") || style.includes("SemiRealistic")) stylePrompt = "Unreal Engine 5 render, hyper-realistic, 8k resolution, raytracing, cinematic masterpiece";
+                else if(style.includes("CyberPunk")) stylePrompt = "Cyberpunk aesthetic, neon lighting, highly detailed futuristic render";
+                else if(style.includes("Minecraft") || style.includes("Lego")) stylePrompt = "Voxel blocky rendering, highly detailed interlocking structures";
                 else stylePrompt = `${style} style, highly detailed masterpiece`;
             }
 
@@ -576,116 +677,149 @@
             let visAtmos = "a dramatic atmosphere";
             let sfxPrompt = "ambient room noise";
             let bgmPrompt = "cinematic instrumental";
-            let baseMotion = "Slow Pan";
             let envDynamic = "subtle dust motes floating";
+            let baseMotion = "Slow Pan";
 
-            // Microscopic Environment Override
             if(isMicroscopic) {
                 visLight = "microscopic sub-surface scattering light, glowing bioluminescence, harsh rim lighting";
                 visAtmos = "a cellular claustrophobic atmosphere with floating particles and fluid dynamics";
                 envDynamic = "massive organic structures, giant fluid drops, and terrifying cellular terrain surrounding the subject";
                 baseMotion = "Extreme Macro shaky cam, fluid turbulence motion";
+                bgmPrompt = "eerie high-pitched drone, fast erratic heartbeat rhythm";
+                sfxPrompt = "squishy wet sounds, massive splashing, chaotic bubbling";
+            } else {
+                if (isSad) {
+                    visLight = "moody low-key lighting, cold dim blue shadows, lack of bright fill light";
+                    visAtmos = "a melancholic atmosphere, isolated feel";
+                    bgmPrompt = "melancholic slow string instruments, somber piano";
+                    sfxPrompt = "faint cold breeze, distant hollow echo";
+                } else if (isScared) {
+                    visLight = "flickering unstable light, harsh top lighting casting long shadows";
+                    visAtmos = "a terrifying, claustrophobic atmosphere";
+                    bgmPrompt = "eerie high-pitched drone, fast erratic heartbeat rhythm, tension rising";
+                    sfxPrompt = "creaking wood, sudden sharp wind";
+                    baseMotion = "Frantic shaky cam, fast violent crash zoom";
+                } else if (isFunny) {
+                    visLight = "bright soft bounce lighting, playful highlights";
+                    visAtmos = "a cheerful, bubbly, and slightly chaotic atmosphere";
+                    bgmPrompt = "bouncy, quirky marimba or pizzicato strings";
+                    sfxPrompt = "cartoonish pop sounds, light squeaks";
+                    baseMotion = "Fast comedic snap zoom";
+                } else if (isAngry) {
+                    visLight = "harsh high-contrast lighting, dramatic rim light, deep shadows";
+                    visAtmos = "a tense, heavy atmosphere, subtle heat distortion";
+                    bgmPrompt = "heavy percussion, aggressive low brass, tense ticking";
+                    sfxPrompt = "crackling fire, heavy breathing, deep rumble";
+                    baseMotion = "Aggressive push in, shaky cam";
+                }
             }
 
-            if (isSad) {
-                visLight = isMicroscopic ? visLight : "moody low-key lighting, cold dim blue shadows, lack of bright fill light";
-                visAtmos = isMicroscopic ? visAtmos : "a melancholic atmosphere, isolated feel";
-                bgmPrompt = "melancholic slow string instruments, somber piano";
-                sfxPrompt = isMicroscopic ? "squishy wet sounds, slow heartbeat" : "faint cold breeze, distant hollow echo";
-            } else if (isScared) {
-                visLight = isMicroscopic ? "harsh warning red backlights, flickering strobe" : "flickering unstable light, harsh top lighting casting long shadows";
-                visAtmos = isMicroscopic ? "a terrifying disaster-movie atmosphere at microscopic scale" : "a terrifying, claustrophobic atmosphere";
-                bgmPrompt = "eerie high-pitched drone, fast erratic heartbeat rhythm, tension rising";
-                sfxPrompt = isMicroscopic ? "giant rumbling earthquake, massive splashing, chaotic bubbling" : "creaking wood, sudden sharp wind";
-                envDynamic = isMicroscopic ? "a giant wave of deadly chemical ointment crashing down like a tsunami" : envDynamic;
-                baseMotion = "Frantic shaky cam, fast violent crash zoom";
-            } else if (isFunny) {
-                visLight = "bright soft bounce lighting, playful highlights";
-                visAtmos = "a cheerful, bubbly, and slightly chaotic atmosphere";
-                bgmPrompt = "bouncy, quirky marimba or pizzicato strings";
-                sfxPrompt = isMicroscopic ? "funny squeaking, fast scrambling steps, cartoon boinks" : "cartoonish pop sounds, light squeaks";
-                baseMotion = "Fast comedic snap zoom";
-            }
-
-            let rawObjClean = rawObj.split(' ').slice(0,3).join(' ');
-            let cleanObjNameCap = rawObjClean.charAt(0).toUpperCase() + rawObjClean.slice(1);
+            let rawObjClean = rawObj.replace(/\b(pov|dari)\b/gi, '').split(' ').slice(0,3).join(' ');
+            let cleanObjNameCap = rawObjClean.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
             
+            // 6. MINDBLOWING POV TITLE (Clickbait Psychology)
             let titleIdeas = [];
-            if (isMicroscopic || isPOV) {
+            if (isMicroscopic) {
                 titleIdeas = [
-                    `POV: Detik-Detik ${cleanObjNameCap} Terkena Serangan Mematikan! 😱`,
-                    `RAHASIA KUKU: Curhatan ${cleanObjNameCap} Sebelum Hancur! 🦠`,
-                    `TOLONG! Begini Rasanya Jadi ${cleanObjNameCap} Saat Dikasih Obat! 😭`
+                    `TEREKAM JELAS! Jeritan Terakhir ${cleanObjNameCap} Sebelum Hancur 🦠💥`,
+                    `BIKIN SYOK! Rahasia Mengerikan di Balik ${cleanObjNameCap} yang Gak Kamu Tahu! 😱`,
+                    `TOLONG! Begini Rasanya Jadi ${cleanObjNameCap} Saat Kena Serangan Fatal 😭`
                 ];
             } else if(isSad) {
-                titleIdeas = [`POV: Aku Cuma ${cleanObjNameCap} yang Tersisih 😭`, `RAHASIA KELAM: Curhatan Terdalam ${cleanObjNameCap}!`, `Ternyata Begini Rasanya... (Kisah ${cleanObjNameCap})`];
+                titleIdeas = [
+                    `NYESEK PARAH! Kisah Nyata ${cleanObjNameCap} yang Selalu Dianggap Sepele 💔`,
+                    `MAAFKAN AKU... Curhatan Terdalam ${cleanObjNameCap} yang Bikin Mewek 😭`,
+                    `JANGAN DIBUANG! Ternyata Begini Perasaan Asli ${cleanObjNameCap} 🥺`
+                ];
+            } else if(isScared) {
+                titleIdeas = [
+                    `BIKIN MERINDING! Apa yang Sebenarnya Dilihat ${cleanObjNameCap} Tiap Malam? 😱`,
+                    `JANGAN NONTON SENDIRIAN! Detik-Detik ${cleanObjNameCap} Menghadapi Kengerian 💀`,
+                    `FAKTA SERAM! Alasan Kenapa ${cleanObjNameCap} Selalu 'Menatapmu' 👻`
+                ];
             } else if(isFunny) {
-                titleIdeas = [`POV: Kesalnya Jadi ${cleanObjNameCap} Tiap Hari! 😤`, `TOLONG! ${cleanObjNameCap} Ini Sudah Lelah 🤣`, `Kelakuan Asli ${cleanObjNameCap} Kalau Gak Ada Orang! 👀`];
+                titleIdeas = [
+                    `NGAKAK BRUTAL! Gini Lho Kelakuan Asli ${cleanObjNameCap} Kalau Gak Ada Orang 🤣`,
+                    `BOCOR! Ternyata Begini Sisi Gelap ${cleanObjNameCap} yang Bikin Emosi 😂`,
+                    `TOLONG! Kesabaran ${cleanObjNameCap} Udah Habis Ngadepin Kamu! 😤`
+                ];
             } else {
-                titleIdeas = [`POV: Kehidupan Rahasia ${cleanObjNameCap} 🤯`, `Sisi Lain ${cleanObjNameCap} yang Wajib Kamu Tahu!`];
+                titleIdeas = [
+                    `MENCENGANGKAN! Kehidupan Rahasia ${cleanObjNameCap} yang Disembunyikan 🤯`,
+                    `PLOT TWIST! Sisi Lain ${cleanObjNameCap} yang Wajib Banget Kamu Tahu! ✨`
+                ];
             }
 
             let awesomeTitle = titleIdeas[Math.floor(Math.random() * titleIdeas.length)];
-            let genCaption = `Pernah kepikiran nggak sih gimana rasanya jadi ${rawObj}? 🥺 Tonton sampai habis ya biar tau POV aslinya! Support terus konten edukasi & animasi unik ini dengan klik Like & Follow! ✨`;
-            let cleanObjTag = rawObj.split(' ')[0].replace(/[^a-zA-Z]/g, '');
+            let genCaption = `Pernah kepikiran nggak sih gimana rasanya jadi ${rawObjClean}? 🥺 Tonton sampai habis ya biar tau POV aslinya! Support terus konten edukasi & animasi unik ini dengan klik Like & Follow! ✨`;
+            let cleanObjTag = rawObjClean.split(' ')[0].replace(/[^a-zA-Z]/g, '');
             let genHashtags = `#${cleanObjTag} #POVStory #AnimationStory #TalkingObject #Fyp`;
 
-            // 7. THEMATIC TYPOGRAPHY
-            let typoStyle = "bold, epic 3D floating typography text";
-            if (isSad) typoStyle = "weathered, broken 3D floating typography text with melancholic faded colors and subtle water droplets";
-            else if (isFunny) typoStyle = "bouncy, inflated balloon-like 3D floating typography text with comic outlines";
-            else if (isScared || isMicroscopic) typoStyle = "shivering, stretched, distorted 3D floating typography text with glowing toxic edges";
+            // 7. THEMATIC TYPOGRAPHY (SYNC WITH ANIMATION STYLE)
+            let typoTheme = "epic 3D floating typography text";
+            if(style.includes("Pixar") || style.includes("CGI") || style.includes("Chibi")) typoTheme = "glossy bouncy 3D bubble-letter floating typography text";
+            else if(style.includes("Clay") || style.includes("Arugumi") || style.includes("Plush")) typoTheme = "tactile clay-molded soft floating typography text";
+            else if(style.includes("Minecraft") || style.includes("Lego")) typoTheme = "blocky voxel-based floating typography text";
+            else if(style.includes("CyberPunk")) typoTheme = "neon glowing holographic floating typography text";
+            else if(style.includes("Comic") || style.includes("2D")) typoTheme = "halftone comic-book style flat floating typography text";
+            else if(style.includes("Sketch") || style.includes("Crayon")) typoTheme = "rough hand-drawn stroke floating typography text";
+
+            let typoStyle = `bold, ${typoTheme}`;
+            if (isSad) typoStyle = `weathered, broken ${typoTheme} with melancholic faded colors and subtle water droplets`;
+            else if (isFunny) typoStyle = `bouncy, inflated ${typoTheme} with comic outlines`;
+            else if (isScared || isMicroscopic) typoStyle = `shivering, stretched, distorted ${typoTheme} with glowing toxic edges`;
+            else if (isAngry) typoStyle = `sharp, jagged ${typoTheme} with glowing hot edges and subtle steam`;
 
             let result = {
                 title: awesomeTitle,
                 caption: genCaption,
                 hashtags: genHashtags,
                 masterCharacter: masterCharacterPrompt, 
-                coverVisualPrompt: `A master cinematic wide composition summarizing the entire emotional narrative of ${masterCharacterPrompt}. ${subjectPronoun} ${facialExpression}. The subject is dramatically placed within a deeply detailed ${locToken} environment that reflects its journey. Floating elegantly in the scene is a ${typoStyle} spelling out the exact text "${awesomeTitle}". The masterpiece is rendered in a ${stylePrompt} featuring ${visLight} and ${visAtmos}, capturing the absolute essence of the story in one ultra-detailed frame. ${ratioPrompt} --v 6.0`,
+                coverVisualPrompt: `A master cinematic wide composition summarizing the entire emotional narrative of ${masterCharacterPrompt}. ${subjectPronoun} ${facialExpression}. The subject is dramatically placed within a deeply detailed ${locToken} environment that reflects its journey. Floating elegantly in the scene is a ${typoStyle} spelling out the exact text "${awesomeTitle}". The masterpiece is rendered in a ${stylePrompt} featuring ${visLight} and ${visAtmos}, ${envDynamic}, capturing the absolute essence of the story in one ultra-detailed frame. ${ratioPrompt} --v 6.0`,
                 sections: []
             };
 
+            // 8. PROCEDURAL SCENE GENERATION
             let totalScenes = baseScenes + 2;
             
             let dialogHooks = [
-                `Hei, berhenti scroll! Pernah bayangin hidup jadi ${rawObjClean} sepertiku? Rasanya ${emotionStr} banget!`,
-                `Tunggu! Jangan di-skip! Begini rasanya jadi ${rawObjClean}... dengerin ceritaku bentar!`
+                `Hei, berhenti scroll! Coba bayangkan kamu hidup sebagai ${rawObjClean} sepertiku... rasanya ${emotionStr} banget lho!`,
+                `Tunggu! Jangan di-skip! Kamu nggak tau kan rasanya jadi ${rawObjClean}? Dengerin ceritaku bentar!`
             ];
-            
-            if (isMicroscopic || isPOV) {
+            if (isMicroscopic) {
                 dialogHooks = [
-                    `TOLONG! Jangan di-skip! Kalian pikir enak jadi ${rawObjClean} yang nempel di kuku kalian?!`,
-                    `Hei manusia! Berhenti scroll! Ini adalah detik-detik terakhirku sebelum kalian kasih obat!`
+                    `TOLONG! Jangan di-skip! Kalian pikir enak jadi ${rawObjClean} yang nempel di sini?!`,
+                    `Hei manusia! Berhenti scroll! Ini adalah detik-detik terakhirku sebelum dihancurkan!`
                 ];
             } else if(isFunny) {
                 dialogHooks = [`Berhenti scroll! Kalian pikir jadi ${rawObjClean} itu enak?! Lelah tau!`, `Heh, yang lagi nonton! Paham nggak sih rasanya jadi ${rawObjClean}?!`];
             }
 
             let contextDialogs = [
-                `Aku punya mimpi dan ingatan sendiri. Tapi sekarang... lihatlah kondisiku.`,
+                `Aku punya ingatan dan mimpiku sendiri. Tapi sekarang... lihatlah kondisiku.`,
                 `Tiap hari aku cuma bisa diam, ngelihat dunia berjalan tanpa bisa berbuat banyak.`,
-                `Mungkin bagi kalian aku cuma benda pengganggu, tapi aku juga punya perasaan!`,
-                `Waktu memang cepat berlalu. Aku ingat saat semuanya masih baik-baik saja.`
+                `Mungkin bagi kalian aku cuma hal sepele, tapi aku juga punya perasaan!`,
+                `Aku ingat saat semuanya masih baik-baik saja dan berjalan sesuai harapan.`
             ];
             
             let conflictDialogs = [
-                `Kadang aku mikir, apa salahku sampai harus melewati semua ini? Rasanya menyesakkan!`,
+                `Kadang aku mikir, apa salahku sampai harus melewati rasa sesak ini?`,
                 `Pengen banget ngerubah semuanya, tapi siapa yang mau peduli sama ${rawObjClean} sepertiku?`,
-                `Makin hari rasanya makin berat. Coba aja kalian rasain ada di posisiku walau sehari.`,
-                `Keadaan ini seakan ngasih tau kalau aku udah nggak diperhatikan lagi.`
+                `Coba aja kalian rasain ada di posisiku walau sehari, pasti kalian nggak akan sanggup.`,
+                `Keadaan ini seakan memaksaku buat menyerah, tapi rasanya terlalu menyakitkan.`
             ];
 
             let climaxDialogs = [
-                `Seandainya aku bisa lari dan mewujudkan apa yang aku mau, aku pasti udah pergi dari sini!`,
+                `Seandainya aku bisa mewujudkan mimpiku, aku pasti udah pergi jauh dari sini!`,
                 `Tapi aku nggak nyerah! Suatu saat pasti ada keajaiban yang datang merubah segalanya!`,
-                `Aku cuma berharap suatu hari nanti, mimpiku bisa jadi kenyataan di luar sana.`,
-                `Biarpun begini, aku akan terus bertahan. Karena cerita ini belum selesai.`
+                `Aku cuma berharap suatu hari nanti, impianku bisa jadi kenyataan di luar sana.`,
+                `Biarpun begini, aku akan terus bertahan. Karena cerita perjuanganku belum selesai.`
             ];
 
             let ctaDialogs = [
-                `Gimana, nyesek kan lihat posisiku? Makanya hargai sekitarmu! Jangan lupa Like dan Follow!`,
+                `Gimana, nyesek kan lihat posisiku? Makanya hargai sekitarmu! Jangan lupa Like dan Follow ya!`,
                 `Semoga cerita POV ini ngasih tau kalian sisi lain kehidupanku. Dukung aku dengan klik Like & Follow!`,
-                `Sayangi apa yang kamu miliki! Tekan tombol Like dan Follow kalau kamu setuju!`
+                `Sayangi apa yang kamu miliki! Tekan tombol Like dan Follow kalau kamu setuju dengan perasaanku!`
             ];
 
             const shuffle = (array) => array.sort(() => 0.5 - Math.random());
@@ -702,7 +836,7 @@
                 if (i === 0) { // Hook
                     currentAngle = isMicroscopic ? "Microscopic Extreme Close-Up (ECU) macro shot on the eyes and mouth" : "Extreme Close-Up (ECU) macro shot on the eyes and mouth";
                     currentMotion = "Snap zoom in violently";
-                    dialogText = lang === "English" ? `Hey, stop scrolling! Imagine living as a ${rawObjClean}... it's terrifying!` : dialogHooks[Math.floor(Math.random() * dialogHooks.length)];
+                    dialogText = lang === "English" ? `Hey, stop scrolling! Imagine living as a ${rawObjClean}... it's intense!` : dialogHooks[Math.floor(Math.random() * dialogHooks.length)];
                     audioInstruction = `[BGM]: Sudden bass drop, tension rising | [SFX]: Fast swoosh, loud heartbeat`;
                 } 
                 else if (i === totalScenes - 1) { // CTA
@@ -720,17 +854,17 @@
                     } else if (progress <= 0.7) {
                         currentAngle = isMicroscopic ? "Frantic Microscopic Close-Up (CU)" : "Close-Up (CU)";
                         currentMotion = "Violent shaky push in";
-                        dialogText = lang === "English" ? `It hurts feeling so helpless against this attack.` : (cflQueue.pop() || conflictDialogs[0]);
+                        dialogText = lang === "English" ? `It hurts feeling so helpless against this situation.` : (cflQueue.pop() || conflictDialogs[0]);
                     } else {
                         currentAngle = isMicroscopic ? "Microscopic Drone Orbit" : "Medium Close-Up (MCU)";
                         currentMotion = "Dynamic fast orbit";
-                        dialogText = lang === "English" ? `I wish I could escape this nightmare.` : (clxQueue.pop() || climaxDialogs[0]);
+                        dialogText = lang === "English" ? `I wish I could escape this nightmare and achieve my dreams.` : (clxQueue.pop() || climaxDialogs[0]);
                     }
                 }
 
-                let t2i = `Cinematic ${currentAngle} of ${masterCharacterPrompt}. ${subjectPronoun} ${facialExpression}, seamlessly integrated into a deeply detailed ${locToken} background environment. The masterpiece is rendered in a ${stylePrompt} featuring ${visLight} and ${visAtmos}, ${envDynamic}. Dramatic composition. ${ratioPrompt} --v 6.0`;
+                let t2i = `Cinematic ${currentAngle} of ${masterCharacterPrompt}. ${subjectPronoun} ${facialExpression}, seamlessly integrated into a deeply detailed ${locToken} background environment. The masterpiece is rendered in a ${stylePrompt} featuring ${visLight} and ${visAtmos}, ${envDynamic}, dramatic composition. ${ratioPrompt} --v 6.0`;
 
-                let i2v = `CAMERA MOTION: ${currentMotion} tracking a ${currentAngle}. ${masterCharacterPrompt} breathes frantically and interacts with the deeply detailed ${locToken} background environment. LIGHTING & AMBIANCE: ${visLight}, ${visAtmos}. ${mouthPronoun} smoothly, perfectly lip-syncing to dialogue, conveying the emotional state. ENVIRONMENTAL DYNAMICS: Realistic physical interaction with the camera environment, ${envDynamic}.`;
+                let i2v = `CAMERA MOTION: ${currentMotion} tracking a ${currentAngle}. ${masterCharacterPrompt} breathes naturally and interacts with the deeply detailed ${locToken} background environment. LIGHTING & AMBIANCE: ${visLight}, ${visAtmos}. ${mouthPronoun} smoothly, perfectly lip-syncing to dialogue, conveying the emotional state. ENVIRONMENTAL DYNAMICS: Realistic physical interaction with the camera environment, ${envDynamic}.`;
 
                 result.sections.push({
                     visualPromptT2I: t2i,
@@ -770,13 +904,13 @@
                 <div class="py-20 flex flex-col items-center justify-center text-center">
                     <img src="https://i.ibb.co.com/jZknH4JT/logo-fsd.png" onerror="this.style.display='none'" class="w-16 h-16 mb-4 animate-[spin_3s_linear_infinite] drop-shadow-lg rounded-full border border-pink-300">
                     <h2 class="text-3xl md:text-5xl font-black font-default text-pink-500 dark:text-pink-400 tracking-widest text-center animate-pulse mb-4" style="text-shadow: 1px 1px 0px #fbcfe8, 2px 2px 0px #db2777, 3px 3px 5px rgba(0,0,0,0.2);">FUN STORY DIGITAL</h2>
-                    <p id="loadingProgressText" class="text-pink-500 font-bold animate-pulse text-[14px]">Menerjemahkan instruksi POV ke Logic AI...</p>
+                    <p id="loadingProgressText" class="text-pink-500 font-bold animate-pulse text-[14px]">Menerjemahkan instruksi ke Logic AI...</p>
                 </div>
             `;
             document.getElementById('copy-all-btn').classList.add('hidden');
             document.getElementById('status-text').classList.add('hidden');
 
-            const progressSteps = ["Meracik jalan cerita POV...", "Membangun prompt visual mikroskopik...", "Menulis dialog karakter POV...", "Finalisasi naskah siap tayang..."];
+            const progressSteps = ["Meracik jalan cerita dari instruksi...", "Membangun prompt visual bahasa Inggris...", "Menulis dialog karakter unik...", "Finalisasi naskah siap tayang..."];
             let stepIndex = 0;
             if (loadingIntervalId) clearInterval(loadingIntervalId);
             loadingIntervalId = setInterval(() => {
@@ -869,12 +1003,12 @@
                         <div class="space-y-4">
                             <div class="relative group">
                                 <label class="block text-[12px] font-bold text-slate-500 uppercase mb-1">PROMPT GAMBAR (T2I)</label>
-                                <textarea id="ta-t2i-${idx}" readonly class="w-full h-28 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[14px] font-mono text-pink-700 dark:text-pink-400 border border-slate-200 dark:border-slate-700 pr-20">${sec.visualPromptT2I}</textarea>
+                                <textarea id="ta-t2i-${idx}" readonly class="w-full h-24 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[14px] font-mono text-pink-700 dark:text-pink-400 border border-slate-200 dark:border-slate-700 pr-20">${sec.visualPromptT2I}</textarea>
                                 ${btnCopyHTML}
                             </div>
                             <div class="relative group">
                                 <label class="block text-[12px] font-bold text-slate-500 uppercase mb-1">PROMPT VIDEO (I2V)</label>
-                                <textarea id="ta-i2v-${idx}" readonly class="w-full h-28 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[14px] font-mono text-purple-600 dark:text-purple-400 border border-slate-200 dark:border-slate-700 pr-20">${sec.visualPromptI2V}</textarea>
+                                <textarea id="ta-i2v-${idx}" readonly class="w-full h-24 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[14px] font-mono text-purple-600 dark:text-purple-400 border border-slate-200 dark:border-slate-700 pr-20">${sec.visualPromptI2V}</textarea>
                                 ${btnCopyHTML}
                             </div>
                             <div class="relative group border-2 border-emerald-100 dark:border-emerald-800 rounded-xl p-3 bg-emerald-50/50 dark:bg-emerald-900/10">
