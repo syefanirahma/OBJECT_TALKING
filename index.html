@@ -15,6 +15,7 @@
                     },
                     fontFamily: {
                         sans: ['Calibri', 'Candara', 'Segoe', '"Segoe UI"', 'Optima', 'Arial', 'sans-serif'],
+                        default: ['Calibri', 'Candara', 'Segoe', '"Segoe UI"', 'Optima', 'Arial', 'sans-serif'],
                     }
                 }
             }
@@ -22,10 +23,11 @@
     </script>
     <style>
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #fdf2f8; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: #fdf2f8; }
         .dark ::-webkit-scrollbar-track { background: #1e293b; }
         ::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 10px; }
         .dark ::-webkit-scrollbar-thumb { background: #db2777; }
+        ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
         
         @keyframes float {
             0% { transform: translateY(0px) rotate(0deg); }
@@ -34,321 +36,969 @@
         }
         .animate-float { animation: float 3s ease-in-out infinite; }
 
+        @keyframes shine {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+        .text-shiny {
+            background: linear-gradient(120deg, #ec4899 20%, #fdf2f8 35%, #ec4899 50%, #be185d 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+        .dark .text-shiny {
+            background: linear-gradient(120deg, #f472b6 20%, #ffffff 35%, #f472b6 50%, #9d174d 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
         @keyframes sweep {
             0% { left: -100%; }
             20% { left: 200%; }
             100% { left: 200%; }
         }
-        .logo-sweep { overflow: hidden; position: relative; }
-        .logo-sweep::after {
-            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
-            transform: skewX(-25deg); animation: sweep 3s infinite; z-index: 10; pointer-events: none;
+        .logo-sweep {
+            overflow: hidden;
+            position: relative;
         }
-        
-        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(236, 72, 153, 0.2); }
-        .dark .glass-panel { background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(236, 72, 153, 0.1); }
+        .logo-sweep::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transform: skewX(-25deg);
+            animation: sweep 3s infinite;
+            z-index: 10;
+            pointer-events: none;
+        }
     </style>
 </head>
-<body class="bg-pink-50 dark:bg-slate-900 text-pink-900 dark:text-pink-100 transition-colors duration-300 min-h-screen flex flex-col overflow-x-hidden font-sans">
+<body class="bg-pink-50 dark:bg-slate-900 text-pink-900 dark:text-pink-100 transition-colors duration-300 min-h-screen">
 
-    <!-- MAIN OVERLAY (POWER OFF) -->
-    <div id="mainOverlay" class="fixed inset-0 z-40 bg-pink-50/80 dark:bg-slate-900/90 backdrop-blur-sm transition-all duration-500 flex flex-col items-center justify-center pt-16 text-center">
-        <div class="animate-pulse flex flex-col items-center">
-            <div class="w-24 h-24 mb-5 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center shadow-xl border-4 border-pink-100 dark:border-slate-700">
-                <svg class="w-12 h-12 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 5.636a9 9 0 11-12.728 0M12 3v9"></path></svg>
+    <div id="mainOverlay" class="fixed inset-0 z-40 bg-pink-50/70 dark:bg-slate-900/80 backdrop-blur-sm transition-all duration-500 flex flex-col items-center justify-center pt-16">
+        <div class="text-center animate-pulse flex flex-col items-center">
+            <div class="w-20 h-20 mb-5 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center shadow-lg border border-pink-200 dark:border-slate-700">
+                <svg class="w-10 h-10 text-pink-400 dark:text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 5.636a9 9 0 11-12.728 0M12 3v9"></path>
+                </svg>
             </div>
-            <h2 class="text-2xl sm:text-4xl font-black text-pink-600 dark:text-pink-400 tracking-widest uppercase px-4">AI ENGINE OFFLINE</h2>
-            <p class="mt-4 text-[15px] sm:text-[17px] font-bold text-slate-500 dark:text-slate-400 px-4">
-                Klik tombol Power warna merah di pojok kanan atas untuk menyalakan mesin.
+            <h2 class="text-xl sm:text-3xl font-black text-pink-600 dark:text-pink-400 tracking-widest uppercase">AI ENGINE OFFLINE</h2>
+            <p class="mt-3 text-[14px] sm:text-[16px] font-bold text-slate-500 dark:text-slate-400 px-4">
+                Click the <span class="inline-block p-1 bg-slate-200 dark:bg-slate-700 rounded-md mx-1 text-slate-600 dark:text-slate-300"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 5.636a9 9 0 11-12.728 0M12 3v9"></path></svg></span> power button on the top right to initialize.
             </p>
         </div>
     </div>
 
-    <!-- NAVBAR -->
-    <nav class="w-full bg-white dark:bg-slate-800 shadow-sm border-b border-pink-200 dark:border-slate-700 sticky top-0 z-50 transition-colors duration-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
-            
-            <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                <div class="shrink-0 animate-float block logo-sweep w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full shadow-md border-[3px] border-pink-400 dark:border-pink-500 overflow-hidden bg-white">
-                    <img src="https://i.ibb.co.com/jZknH4JT/logo-fsd.png" alt="logo" class="w-full h-full object-cover">
-                </div>
-                <div class="flex flex-col justify-center min-w-0">
-                    <h1 class="text-[14px] sm:text-[20px] font-black tracking-tight leading-none uppercase text-pink-600 dark:text-pink-400 truncate">TALKING OBJECT AI GENERATOR</h1>
-                    <p class="text-[8px] sm:text-[10px] text-pink-500/80 dark:text-pink-400/80 font-black tracking-[0.2em] uppercase mt-1 truncate">DESIGN BY FUN STORY DIGITAL</p>
+    <nav class="w-full bg-white dark:bg-slate-800 shadow-md border-b border-pink-200 dark:border-slate-700 sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-4 sm:gap-5">
+                <a href="#" title="Logo FSD" class="shrink-0 animate-float block">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full shadow-lg border-2 border-pink-400 dark:border-pink-500 logo-sweep">
+                        <img src="https://i.ibb.co.com/jZknH4JT/logo-fsd.png" onerror="this.src='https://placehold.co/100x100/ec4899/ffffff?text=FSD'" alt="logo-fsd" border="0" class="w-full h-full rounded-full object-cover bg-white">
+                    </div>
+                </a>
+                <div class="flex flex-col justify-center">
+                    <h1 class="text-xl sm:text-3xl font-black font-default tracking-tighter leading-none uppercase drop-shadow-md text-shiny">TALKING OBJECT AI GENERATOR</h1>
+                    <p class="text-[14px] sm:text-[16px] text-pink-500 dark:text-pink-400 font-bold tracking-widest uppercase mt-1.5">DESIGN BY FUN STORY DIGITAL</p>
                 </div>
             </div>
             
-            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-                <!-- INDIKATOR ENGINE -->
-                <div id="engineStatusIndicator" class="hidden items-center px-3 py-1.5 rounded-full bg-green-50 dark:bg-green-900/40 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 shadow-sm animate-pulse transition-all">
-                    <span class="text-[8px] sm:text-[10px] font-black tracking-widest uppercase whitespace-nowrap">🟢 AI Engine Ready</span>
-                </div>
-
-                <button id="themeToggle" class="p-2 rounded-full hover:bg-pink-100 dark:hover:bg-slate-700 transition-all border border-pink-200 dark:border-slate-600 text-pink-500">
-                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="themeToggle" class="p-2.5 sm:p-3 rounded-full hover:bg-pink-100 dark:hover:bg-slate-700 transition-all transform hover:scale-110 border border-pink-100 dark:border-slate-600 shadow-sm" title="Ganti Mode Terang/Gelap">
+                    <svg id="icon-sun" class="w-5 h-5 sm:w-6 sm:h-6 hidden dark:block text-pink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="icon-moon" class="w-5 h-5 sm:w-6 sm:h-6 block dark:hidden text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
                 </button>
 
-                <button id="powerToggle" class="p-2 rounded-full bg-slate-100 border border-slate-200 text-slate-400 hover:bg-red-100 hover:border-red-300 hover:text-red-600 transition-all shadow-sm transform hover:scale-105" title="Nyalakan/Matikan Mesin">
-                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 5.636a9 9 0 11-12.728 0M12 3v9"></path></svg>
+                <button id="powerToggle" class="p-2.5 sm:p-3 rounded-full bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400 hover:bg-slate-300 dark:hover:bg-slate-600 transition-all transform hover:scale-110 border border-transparent shadow-inner" title="Nyalakan/Matikan Mesin AI">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 5.636a9 9 0 11-12.728 0M12 3v9"></path>
+                    </svg>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- MAIN CONTENT (Centered 2-Column Layout) -->
-    <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 flex-1 flex flex-col lg:flex-row gap-6">
-        
-        <!-- SIDEBAR KIRI: Konfigurasi Konten -->
-        <aside class="w-full lg:w-[320px] shrink-0">
-            <div class="glass-panel p-5 rounded-3xl shadow-sm sticky top-24">
-                <h3 class="text-[14px] font-black mb-5 flex items-center gap-2 uppercase tracking-wide text-pink-700 dark:text-pink-400">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                    KONFIGURASI KONTEN
-                </h3>
-                
-                <form id="mainForm" class="space-y-4">
-                    <div>
-                        <label class="block text-[11px] font-black mb-1 uppercase text-pink-600 dark:text-pink-300 tracking-wider">OBJEK UTAMA *</label>
-                        <input type="text" id="inputObject" required placeholder="Contoh: Pisang memakai baju lucu" class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-pink-400 font-bold text-[14px]">
-                    </div>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch relative z-10">
+            <div class="lg:col-span-4 flex flex-col h-full space-y-6">
+                <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl shadow-xl border border-pink-100 dark:border-slate-700 transition-all flex-1">
+                    <h3 class="text-[18px] font-bold mb-5 flex items-center gap-2 uppercase tracking-wide">
+                        ⚙️ SPESIFIKASI KONTEN
+                    </h3>
+                    
+                    <form id="mainForm" class="space-y-4">
+                        <div>
+                            <label class="block text-[16px] font-black mb-1 uppercase text-pink-700 dark:text-pink-300 tracking-wide">OBJEK / INSTRUKSI KARAKTER <span class="text-red-500">*</span></label>
+                            <textarea id="inputObject" required rows="3" placeholder='Cth: "Jam weker tua yang selalu kesiangan dan ingin bisa bernyanyi"' class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-pink-50/50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold text-[15px] resize-none"></textarea>
+                            <p class="text-[12px] text-pink-600 dark:text-pink-400 mt-1 font-bold italic">*Bebas tulis POV, benda, atau skenario aksinya!</p>
+                        </div>
 
-                    <div>
-                        <label class="block text-[11px] font-black mb-1 uppercase text-pink-600 dark:text-pink-300 tracking-wider">EMOSI & LOKASI *</label>
-                        <input type="text" id="inputEmotion" required placeholder="Contoh: Lucu & Gemoy + Meja Dapur" class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-pink-400 font-bold text-[14px]">
-                    </div>
+                        <div>
+                            <label class="block text-[16px] font-black mb-1 uppercase text-pink-700 dark:text-pink-300 tracking-wide">EMOSI & LOKASI <span class="text-red-500">*</span></label>
+                            <input type="text" id="inputEmotion" required placeholder='Cth: "Sedih + Di rak yang berdebu"' class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-pink-50/50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold text-[15px]">
+                        </div>
 
-                    <div>
-                        <label class="block text-[11px] font-black mb-1 uppercase text-pink-600 dark:text-pink-300 tracking-wider">ANIMATION STYLE</label>
-                        <select id="inputStyle" class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-800 font-bold text-[14px] cursor-pointer appearance-none">
-                            <option value="None">None (Default)</option>
-                            <option value="3D Pixar" selected>3D Pixar</option>
-                            <option value="3D Clay">3D Clay</option>
-                            <option value="3D Chibi Kawai">3D Chibi Kawai</option>
-                            <option value="Anime Japan">Anime Japan</option>
-                            <option value="Minecraft">Minecraft</option>
-                            <option value="Retro Comic">Retro Comic</option>
-                        </select>
-                    </div>
+                        <div>
+                            <label class="block text-[16px] font-black mb-1 uppercase text-pink-700 dark:text-pink-300 tracking-wide">ANIMATION STYLE</label>
+                            <select id="inputStyle" class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-pink-50/50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold text-[15px] cursor-pointer appearance-none">
+                                <option value="None">None (Default)</option>
+                                <option value="3D Pixar">3D Pixar</option>
+                                <option value="3D Clay">3D Clay</option>
+                                <option value="3D Chibi Kawai">3D Chibi Kawai</option>
+                                <option value="3D CGI">3D CGI</option>
+                                <option value="Cinematic">Cinematic</option>
+                                <option value="Retro Comic">Retro Comic</option>
+                                <option value="Anime Japan">Anime Japan</option>
+                                <option value="Minecraft">Minecraft</option>
+                                <option value="Lego">Lego Animation</option>
+                                <option value="ClayAnimation">ClayAnimation</option>
+                                <option value="2D Cartoon">2D Cartoon</option>
+                                <option value="2D Classic">2D Classic</option>
+                                <option value="Arugumi">Arugumi</option>
+                                <option value="CyberPunk">CyberPunk</option>
+                                <option value="Hand-Drawn Sketch">Hand-Drawn Sketch</option>
+                                <option value="PaperCut">PaperCut</option>
+                                <option value="Plush/Soft Toy">Plush/Soft Toy</option>
+                                <option value="Crayon">Crayon</option>
+                                <option value="3D HyperRealistic">3D HyperRealistic</option>
+                                <option value="3D SemiRealistic">3D SemiRealistic</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[16px] font-black mb-1 uppercase text-pink-700 dark:text-pink-300 tracking-wide">RASIO (ASPECT RATIO)</label>
+                            <select id="inputRatio" class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-pink-50/50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold text-[15px] cursor-pointer appearance-none">
+                                <option value="9:16">9:16 (TikTok / Reels / Shorts)</option>
+                                <option value="16:9">16:9 (YouTube / Landscape)</option>
+                                <option value="1:1">1:1 (Instagram Feed / Square)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[16px] font-black mb-1 uppercase text-pink-700 dark:text-pink-300 tracking-wide">BAHASA KONTEN</label>
+                            <select id="inputLanguage" class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-pink-50/50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-400 font-bold text-[15px] cursor-pointer appearance-none">
+                                <option value="Indonesian">Indonesian (Indonesia)</option>
+                                <option value="English">English (Inggris)</option>
+                            </select>
+                        </div>
+                        <div class="pt-2">
+                            <label class="block text-[16px] font-black mb-1 flex justify-between uppercase text-pink-700 dark:text-pink-300 tracking-wide">
+                                JUMLAH SCENE
+                                <span id="sceneCountDisplay" class="text-pink-500 font-bold">4</span>
+                            </label>
+                            <input type="range" id="inputScenes" min="4" max="20" value="4" class="w-full h-1 bg-pink-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-700 accent-pink-500">
+                            <div class="flex justify-between text-[14px] text-pink-500 dark:text-pink-400 mt-1 font-bold">
+                                <span>MIN: 4</span>
+                                <span>MAX: 20</span>
+                            </div>
+                            <p class="text-[12px] text-pink-600 dark:text-pink-400 mt-1.5 font-bold italic">*Total otomatis +1 Scene HOOK & +1 Scene CTA.</p>
+                        </div>
 
-                    <div>
-                        <label class="block text-[11px] font-black mb-1 uppercase text-pink-600 dark:text-pink-300 tracking-wider">RASIO</label>
-                        <select id="inputRatio" class="w-full px-3 py-2 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-800 font-bold text-[14px]">
-                            <option value="9:16" selected>9:16 (TikTok)</option>
-                            <option value="16:9">16:9 (YouTube)</option>
-                            <option value="1:1">1:1 (Square)</option>
-                        </select>
-                    </div>
-
-                    <div class="pt-1">
-                        <label class="block text-[11px] font-black mb-1 flex justify-between uppercase text-pink-600 dark:text-pink-300 tracking-wider">
-                            JUMLAH SCENE
-                            <span id="sceneCountDisplay" class="text-pink-500 font-black bg-pink-50 dark:bg-slate-700 px-2 rounded">4</span>
-                        </label>
-                        <input type="range" id="inputScenes" min="4" max="10" value="4" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer accent-pink-500">
-                    </div>
-
-                    <button type="submit" id="btn-submit" class="w-full mt-4 bg-gradient-to-r from-pink-400 to-pink-500 text-white font-black py-3 rounded-2xl shadow-lg hover:shadow-pink-300 transform active:scale-95 transition-all flex items-center justify-center gap-2 uppercase text-[16px] tracking-wide">
-                        🚀 OBJECT TALK GO!
-                    </button>
-                </form>
-            </div>
-        </aside>
-
-        <!-- PANEL KANAN (Hasil Naskah Visual - Blok Vertikal Rapi) -->
-        <section class="flex-1 min-w-0">
-            <div id="output-container" class="glass-panel p-5 sm:p-8 rounded-[2.5rem] border min-h-[75vh] flex flex-col space-y-8 transition-all">
-                
-                <!-- Pesan Sambutan -->
-                <div id="welcome-msg" class="flex-1 flex flex-col items-center justify-center text-center opacity-60 py-20">
-                    <div class="w-20 h-20 mb-4 bg-pink-50 dark:bg-slate-800 rounded-full flex items-center justify-center">
-                        <svg class="w-10 h-10 text-pink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                    </div>
-                    <p class="text-xl font-black text-pink-700 dark:text-pink-300 uppercase tracking-widest text-center px-4 leading-tight">Belum Ada Konten.</p>
-                    <p class="text-[14px] text-slate-500 dark:text-slate-400 mt-2 max-w-sm text-center font-bold">Nyalakan Power lalu klik tombol Generate di kiri untuk mulai meracik naskah & visual AI.</p>
+                        <button type="submit" id="btn-submit" class="w-full mt-4 bg-gradient-to-r from-pink-400 to-pink-600 hover:from-pink-500 hover:to-pink-700 text-white font-black py-3 px-4 rounded-2xl transition-all transform active:scale-95 shadow-lg shadow-pink-200 dark:shadow-none flex items-center justify-center gap-2 uppercase text-[20px] tracking-widest">
+                            OBJECT TALK GO!
+                        </button>
+                    </form>
                 </div>
-
+                
+                <div class="bg-pink-100 dark:bg-slate-800 p-4 rounded-2xl border border-pink-200 dark:border-slate-700 text-[14px] leading-relaxed animate-pulse">
+                    <h4 class="font-bold mb-1 text-pink-700 dark:text-pink-300 uppercase">PRO TIPS:</h4>
+                    <ul class="list-disc pl-5 text-pink-600 dark:text-pink-400 font-bold space-y-1">
+                        <li>Ketik kalimat instruksi POV lengkap (misal: <b>"POV bakteri di kuku yang terkena salep"</b>), AI akan meraciknya jadi sudut pandang mikroskopik!</li>
+                    </ul>
+                </div>
             </div>
-        </section>
+
+            <div class="lg:col-span-8 h-full">
+                <div class="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-3xl shadow-xl border border-pink-100 dark:border-slate-700 min-h-[65vh] h-full flex flex-col transition-all">
+                    
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6 border-b border-pink-100 dark:border-slate-700 pb-4">
+                        <h3 id="output-title" class="text-lg font-bold flex items-center gap-2 uppercase tracking-wide">
+                            🎬 NASKAH VISUAL
+                        </h3>
+                        <div class="flex items-center gap-3 w-full sm:w-auto">
+                            <span id="status-text" class="hidden text-[10px] font-black text-green-600 dark:text-green-400 animate-pulse uppercase">✅ SUCCESS</span>
+                            <button id="copy-all-btn" class="hidden flex items-center gap-1.5 p-2 px-4 bg-pink-100 hover:bg-pink-200 dark:bg-slate-700 text-pink-700 dark:text-pink-300 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-pink-200 dark:border-slate-600 ml-auto">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> COPY SEMUA
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="output-container" class="flex-1 space-y-8">
+                        <div class="h-full flex flex-col items-center justify-center text-pink-300 dark:text-slate-500 opacity-60 py-20 text-center">
+                            <svg class="w-16 h-16 mb-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            <p class="text-[18px] font-bold">Belum Ada Naskah.</p>
+                            <p class="text-[16px]">Ketik instruksi objek/skenario POV, nyalakan Power, lalu klik Generate! 😊</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
     </main>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-800 text-white px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 z-[100]">
-        <span id="toastMessage">Tersalin!</span>
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 bg-gray-800 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 z-[100]">
+        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toastMessage">Tersalin ke clipboard!</span>
     </div>
 
     <script>
-        const apiKey = ""; // API Internal Canvas
-        let isAiOn = false;
+        let latestOutput = ""; 
+        let loadingIntervalId = null;
+
+        // --- WEB AUDIO API (Synthesizer Sound Effects) ---
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                if (type === 'boot') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(200, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.4);
+                    gainNode.gain.setValueAtTime(0, now);
+                    gainNode.gain.linearRampToValueAtTime(0.2, now + 0.1);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'shutdown') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    osc.frequency.exponentialRampToValueAtTime(200, now + 0.4);
+                    gainNode.gain.setValueAtTime(0, now);
+                    gainNode.gain.linearRampToValueAtTime(0.2, now + 0.1);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'pop') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    gainNode.gain.setValueAtTime(0, now);
+                    gainNode.gain.linearRampToValueAtTime(0.2, now + 0.05);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                    
+                    const osc2 = audioCtx.createOscillator();
+                    const gain2 = audioCtx.createGain();
+                    osc2.type = 'sine';
+                    osc2.connect(gain2);
+                    gain2.connect(audioCtx.destination);
+                    osc2.frequency.setValueAtTime(1200, now + 0.15);
+                    gain2.gain.setValueAtTime(0, now + 0.15);
+                    gain2.gain.linearRampToValueAtTime(0.2, now + 0.2);
+                    gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                    osc2.start(now + 0.15);
+                    osc2.stop(now + 0.4);
+                }
+            } catch (err) {
+                console.log("Audio failed to play:", err);
+            }
+        }
+
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+        });
 
         const powerToggle = document.getElementById('powerToggle');
         const mainOverlay = document.getElementById('mainOverlay');
-        const indicator = document.getElementById('engineStatusIndicator');
-        const sceneInput = document.getElementById('inputScenes');
-        const container = document.getElementById('output-container');
+        let isAiOn = false;
+        document.body.style.overflow = 'hidden';
 
-        // Logic Power On/Off
         powerToggle.addEventListener('click', () => {
             isAiOn = !isAiOn;
             if (isAiOn) {
-                powerToggle.className = "p-2 rounded-full bg-green-100 border border-green-400 text-green-600 shadow-[0_0_15px_rgba(74,222,128,0.6)] transition-all transform hover:scale-110";
-                indicator.classList.remove('hidden'); indicator.classList.add('flex');
+                playSound('boot');
+                powerToggle.className = "p-2.5 sm:p-3 rounded-full bg-green-100 text-green-600 dark:bg-green-900/40 dark:text-green-400 transition-all transform hover:scale-110 shadow-[0_0_15px_rgba(74,222,128,0.6)] border border-green-300 dark:border-green-700";
                 mainOverlay.classList.add('opacity-0', 'pointer-events-none');
                 setTimeout(() => mainOverlay.classList.add('hidden'), 500);
+                document.body.style.overflow = 'auto';
             } else {
-                powerToggle.className = "p-2 rounded-full bg-slate-100 border border-slate-200 text-slate-400 hover:bg-red-100 hover:border-red-300 hover:text-red-600 transition-all shadow-sm transform hover:scale-110";
-                indicator.classList.add('hidden'); indicator.classList.remove('flex');
+                playSound('shutdown');
+                powerToggle.className = "p-2.5 sm:p-3 rounded-full bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400 hover:bg-slate-300 dark:hover:bg-slate-600 transition-all transform hover:scale-110 border border-transparent shadow-inner";
                 mainOverlay.classList.remove('hidden');
                 setTimeout(() => { mainOverlay.classList.remove('opacity-0', 'pointer-events-none'); }, 10);
+                document.body.style.overflow = 'hidden';
             }
         });
 
+        const btnCopyHTML = `<button type="button" onclick="copyText(this)" class="absolute top-2 right-2 flex items-center gap-1.5 p-1.5 px-2.5 bg-white/90 hover:bg-pink-100 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-pink-600 dark:text-pink-300 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-pink-200 dark:border-slate-600 z-10"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> COPY</button>`;
+        const btnDialogActionHTML = `
+            <div class="absolute top-2 right-2 flex gap-1 z-10">
+                <button type="button" onclick="toggleEdit(this)" class="flex items-center gap-1.5 p-1.5 px-2.5 bg-white/90 hover:bg-blue-100 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-blue-600 dark:text-blue-300 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-blue-200 dark:border-slate-600" title="Edit"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg> EDIT</button>
+                <button type="button" onclick="copyText(this)" class="flex items-center gap-1.5 p-1.5 px-2.5 bg-white/90 hover:bg-pink-100 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-pink-600 dark:text-pink-300 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-pink-200 dark:border-slate-600"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> COPY</button>
+            </div>
+        `;
+
+        const sceneInput = document.getElementById('inputScenes');
         sceneInput.addEventListener('input', e => { document.getElementById('sceneCountDisplay').textContent = e.target.value; });
-        document.getElementById('themeToggle').addEventListener('click', () => { document.documentElement.classList.toggle('dark'); });
 
-        // Rumus Tipografi 3D Floating
-        function getTypographyStyle(style) {
-            const placement = " floating dynamically in 3D space, smartly positioned at top or bottom empty areas to ensure it never covers the character's face";
-            const s = style.toLowerCase();
-            if (s.includes('pixar')) return "3D glossy bubble typography text" + placement;
-            if (s.includes('clay')) return "3D tactile clay typography text" + placement;
-            if (s.includes('anime')) return "3D bold anime cel-shaded typography text" + placement;
-            return "3D luxury cinematic embossed typography text" + placement;
+        // ===============================
+        // 🔥 ENGLISH ENFORCER (ANTI BOCOR)
+        // ===============================
+        function enforceEnglishOnly(text) {
+            const forbiddenWords = [
+                "yang","dan","di","ke","dari","dengan","untuk","pada",
+                "aku","kamu","dia","ini","itu","adalah","seperti",
+                "sebuah","para","mereka","kami","kita"
+            ];
+            let result = text;
+            forbiddenWords.forEach(word => {
+                let regex = new RegExp(`\\b${word}\\b`, "gi");
+                result = result.replace(regex, "");
+            });
+            return result.replace(/\s+/g, ' ').trim();
         }
 
-        // Image Generation Logic (Imagen 4.0)
-        async function fetchImage(prompt, ratio) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
-            try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ instances: { prompt: prompt + `. Ratio: ${ratio}` }, parameters: { sampleCount: 1 } })
-                });
-                if (response.ok) {
-                    const result = await response.json();
-                    return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
-                }
-            } catch (e) {}
-            return null;
-        }
-
-        function updateImgDOM(id, loaderId, url) {
-            const imgEl = document.getElementById(id);
-            const loaderEl = document.getElementById(loaderId);
-            if (url && imgEl) {
-                imgEl.src = url;
-                imgEl.classList.remove('opacity-0');
-                if(loaderEl) loaderEl.classList.add('opacity-0', 'pointer-events-none');
-            } else if(loaderEl) {
-                loaderEl.innerHTML = '<span class="text-red-500 font-bold text-[10px]">FAILED</span>';
+        // ===============================
+        // 🔥 VALIDATOR (DEBUG MODE)
+        // ===============================
+        function validateEnglish(text) {
+            const hasIndo = /(yang|dan|di|ke|dari|aku|kamu|ini|itu)/i.test(text);
+            if (hasIndo) {
+                console.warn("⚠️ Indonesian detected in prompt:", text);
             }
         }
 
-        // Generate Logic via Internal AI (No Backend Error)
-        document.getElementById('mainForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAiOn) { showToast("⚠️ Nyalakan Power!"); return; }
+        function generateProceduralAI(obj, emoLoc, style, ratio, lang, baseScenes) {
+            const rawObj = obj.toLowerCase();
+            const rawEmoLoc = emoLoc.toLowerCase();
+            
+            // 0. PLURALITY DETECTION (Singular vs Plural)
+            let isPlural = /([a-z]+)-\1/.test(rawObj) || /\b(beberapa|banyak|kumpulan|tumpukan|sekelompok|para)\b/.test(rawObj);
+            let isPOV = /\bpov\b/i.test(rawObj) || /\bpov\b/i.test(rawEmoLoc);
 
-            const btn = document.getElementById('btn-submit');
-            const original = btn.innerHTML;
-            btn.innerHTML = "🌀 MERACIK..."; btn.disabled = true;
-
-            container.innerHTML = `
-                <div class="flex-1 flex flex-col items-center justify-center py-20 text-center">
-                    <div class="w-16 h-16 border-4 border-pink-100 border-t-pink-500 rounded-full animate-spin mb-4"></div>
-                    <p class="text-pink-600 font-black animate-pulse uppercase tracking-widest">Menyusun Naskah AI...</p>
-                </div>`;
-
-            try {
-                const obj = document.getElementById('inputObject').value;
-                const emo = document.getElementById('inputEmotion').value;
-                const style = document.getElementById('inputStyle').value;
-                const ratio = document.getElementById('inputRatio').value;
-                const totalScenes = parseInt(sceneInput.value) + 2;
-
-                const internalPayload = {
-                    contents: [{ parts: [{ text: `Generate script for TikTok [${obj}] emosi [${emo}], ${totalScenes} scenes. Style: ${style}. JSON format.` }] }],
-                    generationConfig: { responseMimeType: "application/json" }
-                };
-
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const response = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(internalPayload)});
-                const resData = await response.json();
-                const data = JSON.parse(resData.candidates[0].content.parts[0].text);
-
-                renderOutput(data);
+            // 1. UNIVERSAL INSTRUCTION PARSER & SMART GRAMMAR TRANSLATOR
+            const phrasesDict = {
+                // Actions & Abilities (Universal Parsing)
+                "ingin bisa terbang": "wants to be able to fly",
+                "ingin terbang": "wants to fly",
+                "bisa terbang": "capable of flying",
+                "bisa bernyanyi": "capable of singing",
+                "suka bernyanyi": "loves to sing",
+                "bisa bicara": "capable of speaking",
+                "ingin berjalan": "wants to walk",
+                "bisa berjalan": "capable of walking",
+                "selalu terlambat": "that is always late",
+                "selalu kesiangan": "that always oversleeps",
+                "yang bisa": "that can",
+                "ingin menjadi": "wants to become",
+                "ingin": "wants to",
                 
-                // Lukis gambar COVER saja agar cepat
-                const styleSuffix = `, anthropomorphic character design, SFW, masterpiece quality, rendered in ${style}`;
-                const typo = getTypographyStyle(style);
-                fetchImage(`${data.coverVisualPrompt}. ${typo} text "${data.title}"${styleSuffix}`, ratio)
-                    .then(url => updateImgDOM('cover-img', 'cover-loader', url));
+                // Micro-Scenarios
+                "terkena obat salep": "getting splashed by a massive drop of medical ointment",
+                "terkena salep": "getting hit by medical ointment",
+                "terkena air": "getting washed away by a giant wave of water",
+                "terkena sabun": "being attacked by giant bubbles of soap",
+                "menempel di kuku": "attached to the rough surface of a fingernail",
+                "menempel di kulit": "clinging to a skin pore",
+                "dibersihkan": "being scrubbed aggressively",
+                "diserang": "being violently attacked by",
+                "bersembunyi": "hiding deep inside",
 
-                showToast("✅ Berhasil Diramu!");
+                // Grammar fixes & Adjective-Noun ordering
+                "alat-alat dapur lama yang rusak": "broken old kitchen utensils",
+                "alat-alat dapur lama": "old kitchen utensils",
+                "alat dapur lama": "old kitchen utensil",
+                "sepatu sekolah lama": "old school shoes",
+                "sepatu sekolah usang": "worn out school shoes",
+                "sepatu bekas ditinggal pemiliknya": "old used shoes abandoned by its owner",
+                "sepatu sekolah yang usang": "worn out school shoes",
+                "boneka beruang memakai kostum cute yang abandoned by its owner": "plush doll bear wearing cute costume that is abandoned by its owner",
+                "ditinggal pemiliknya": "abandoned by its owner",
+                "ditinggalkan pemiliknya": "abandoned by its owner",
+                "yang sudah rusak": "that is broken",
+                "sudah rusak": "broken",
+                "yang rusak": "broken",
+                "yang sudah usang": "that is worn out",
+                "sudah usang": "worn out",
+                "yang usang": "worn out",
+                
+                // Stopwords to prevent bad grammar
+                "yang sudah": "that is",
+                "yang telah": "that has",
+                "sudah": "",
+                "telah": "",
+                "yang": "that is"
+            };
 
-            } catch (err) {
-                container.innerHTML = `<div class="py-10 text-center text-red-500 font-bold">❌ Gagal Memproses AI. Coba Lagi.</div>`;
+            const dict = {
+                // Micro & Biology
+                "bakteri": "bacteria", "jamur": "fungus", "kuman": "germ", "virus": "virus", "kuku": "fingernail",
+                "kulit": "skin", "kaki": "foot", "salep": "ointment", "obat": "medicine", "krim": "cream", "air": "water", "sabun": "soap",
+                
+                // Objects & Plurals
+                "alat-alat": "utensils", "alat": "utensil", "dapur": "kitchen", "panci": "pot", "sendok": "spoon", 
+                "rusak": "broken", "usang": "worn out", "lama": "old", "kumpulan": "a group of", "beberapa": "several", 
+                "banyak": "many", "tumpukan": "a pile of", "sepatu": "shoes", "sekolah": "school", "bekas": "old used", 
+                "pemiliknya": "its owner", "boneka": "plush doll", "beruang": "bear", "kaca": "glass", "jam": "clock",
+                "weker": "alarm", "buku": "book", "tua": "old", "mobil": "car", "mainan": "toy", "gelas": "glass",
+                "piring": "plate", "baju": "shirt", "celana": "pants", "topi": "hat", "tas": "bag", "pensil": "pencil", 
+                "pulpen": "pen", "kertas": "paper", "botol": "bottle", "plastik": "plastic", "kunci": "key", 
+                "pintu": "door", "jendela": "window",
+                
+                // Actions & Descriptions
+                "memakai": "wearing", "kostum": "costume", "lucu": "cute", "kotor": "dirty", "gelap": "dark",
+                "bernyanyi": "sing", "terbang": "fly", "berjalan": "walk", "berbicara": "speak", "menari": "dance",
+                "melompat": "jump", "menangis": "cry", "bergerak": "move", "bisa": "can", "selalu": "always",
+                
+                // Absolute locations
+                "lemari": "wardrobe", "ruang": "room", "gudang": "warehouse", "meja": "table", "rak": "shelf", "dapur": "kitchen"
+            };
+
+            function translateToPromptTokens(text) {
+                let txt = text.toLowerCase();
+                
+                // Intelligent Prefix Splitter
+                txt = txt.replace(/\bdi([a-z]+)\b/g, "in $1");
+                txt = txt.replace(/\bke([a-z]+)\b/g, "to $1");
+                
+                // Replace full phrases first (Grammar & Action fixing)
+                let sortedPhrases = Object.keys(phrasesDict).sort((a, b) => b.length - a.length);
+                for(let key of sortedPhrases) {
+                    let regex = new RegExp("\\b" + key + "\\b", "g");
+                    txt = txt.replace(regex, phrasesDict[key]);
+                }
+
+                // Replace using word dictionary
+                let sortedDictKeys = Object.keys(dict).sort((a, b) => b.length - a.length);
+                for(let key of sortedDictKeys) {
+                    let regex = new RegExp("\\b" + key + "\\b", "g");
+                    txt = txt.replace(regex, dict[key]);
+                }
+                
+                // Clean up multiple spaces
+                txt = txt.replace(/\s+/g, ' ').trim();
+                return txt;
             }
-            btn.innerHTML = original; btn.disabled = false;
+
+            // Parsing Object & Emotion
+            let objToken = translateToPromptTokens(rawObj);
+            
+            // 🧹 APPLY ENGLISH ENFORCER
+            objToken = enforceEnglishOnly(objToken);
+            validateEnglish(objToken);
+
+            // FIX DOUBLE WORD BUG
+            objToken = objToken
+                .replace(/in in /g, "in ")
+                .replace(/a group of a group of/g, "a group of");
+            
+            let parts = rawEmoLoc.split('+').map(s => s.trim());
+            let emotionStr = parts[0] || "";
+            let locationStr = parts[1] || "";
+            
+            // Clean Prepositions from location
+            locationStr = locationStr.replace(/\b(di|pada|dalam|luar|ke|dari)\b/g, '').trim();
+            locationStr = locationStr.replace(/\bdi([a-z]+)\b/g, "$1"); 
+            
+            let locToken = translateToPromptTokens(locationStr);
+            
+            // 🧹 APPLY ENGLISH ENFORCER ON LOCATION
+            locToken = enforceEnglishOnly(locToken);
+            validateEnglish(locToken);
+
+            let isMicroscopic = /\b(bacteria|fungus|germ|virus)\b/.test(objToken);
+
+            if(!locToken) locToken = isMicroscopic ? "cellular biological surface" : "isolated";
+            if(!locToken.startsWith("in ") && !locToken.startsWith("on ")) locToken = "in " + locToken;
+            
+            // Fix double preposition in location
+            locToken = locToken.replace(/in in /g, "in ");
+
+            // Emotional Parsing
+            let isSad = emotionStr.includes("sedih") || emotionStr.includes("murung") || emotionStr.includes("nangis") || emotionStr.includes("kecewa") || emotionStr.includes("hancur");
+            let isAngry = emotionStr.includes("marah") || emotionStr.includes("kesal") || emotionStr.includes("emosi") || emotionStr.includes("benci");
+            let isHappy = emotionStr.includes("senang") || emotionStr.includes("bahagia") || emotionStr.includes("gembira");
+            let isScared = emotionStr.includes("takut") || emotionStr.includes("seram") || emotionStr.includes("merinding");
+            let isFunny = emotionStr.includes("lucu") || emotionStr.includes("kocak") || emotionStr.includes("imut") || emotionStr.includes("ngambek");
+
+            // 2. FACIAL EXPRESSION MAPPING
+            let facialExpression = "a neutral expressive face";
+            if (isSad) facialExpression = "a downturned mouth, droopy furrowed brows, teary glossy eyes, and a highly melancholic facial posture";
+            else if (isFunny) facialExpression = "an exaggerated comical pout, comically furrowed brows (angry but incredibly adorable), and wide hilarious eyes";
+            else if (isAngry) facialExpression = "furrowed sharp brows, tense jaw, glaring narrowed eyes, and an aggressive but cartoon-safe gritted mouth shape";
+            else if (isScared) facialExpression = "wide terrified eyes, trembling lips, raised tense brows, and a fearful wide-open mouth";
+            else if (isHappy) facialExpression = "a wide bright smile, relaxed lifted brows, and glowing cheerful eyes";
+
+            let subjectPronoun = isPlural ? "The characters perfectly exhibit" : "The character perfectly exhibits";
+            let mouthPronoun = isPlural ? "Their mouths move" : "The mouth moves";
+
+            // 3. MASTER CHARACTER PROMPT
+            let masterCharacterPrompt = `a semi-realistic anthropomorphic ${objToken} magically brought to life, retaining its natural physical textures but featuring organically blended, highly detailed human-like expressive eyes and a speaking mouth suitable for educational POV storytelling`;
+            if (isPlural) masterCharacterPrompt = `a dynamic group of semi-realistic anthropomorphic ${objToken} magically brought to life, retaining their natural physical textures, each having organically blended, highly detailed human-like expressive eyes and speaking mouths suitable for educational POV storytelling`;
+            if (isPOV) masterCharacterPrompt = `Point of View (POV) shot focusing on ${masterCharacterPrompt}`;
+
+            // 4. STYLE & RATIO
+            let stylePrompt = "ultra-detailed, semi-realistic educational aesthetic, preserving natural material textures";
+            if(style !== "None") {
+                if(style.includes("Pixar")) stylePrompt = "3D Pixar animation style, Disney aesthetic, expressive cute character design, highly detailed 3D render, vibrant soft shading";
+                else if(style.includes("Clay")) stylePrompt = "Claymation style, tactile stop-motion aesthetic, fingerprint textures on clay, warm studio lighting";
+                else if(style.includes("Chibi")) stylePrompt = "3D Chibi Kawaii anime style, big expressive eyes, cute miniature proportions, soft pastel 3D render";
+                else if(style.includes("HyperRealistic")) stylePrompt = "Unreal Engine 5 render, hyper-realistic, 8k resolution, raytracing, cinematic masterpiece";
+                else stylePrompt = `${style} style, highly detailed masterpiece`;
+            }
+
+            let ratioPrompt = "--ar 16:9";
+            if(ratio === "9:16") ratioPrompt = "--ar 9:16 (Vertical Format, framed for TikTok/Reels/Shorts, portrait composition)";
+            else if(ratio === "1:1") ratioPrompt = "--ar 1:1 (Square composition)";
+
+            // 5. CINEMATIC SCENARIO, LIGHTING & AUDIO
+            let visLight = "cinematic studio lighting";
+            let visAtmos = "a dramatic atmosphere";
+            let sfxPrompt = "ambient room noise";
+            let bgmPrompt = "cinematic instrumental";
+            let baseMotion = "Slow Pan";
+            let envDynamic = "subtle dust motes floating";
+
+            // Microscopic Environment Override
+            if(isMicroscopic) {
+                visLight = "microscopic sub-surface scattering light, glowing bioluminescence, harsh rim lighting";
+                visAtmos = "a cellular claustrophobic atmosphere with floating particles and fluid dynamics";
+                envDynamic = "massive organic structures, giant fluid drops, and terrifying cellular terrain surrounding the subject";
+                baseMotion = "Extreme Macro shaky cam, fluid turbulence motion";
+            }
+
+            if (isSad) {
+                visLight = isMicroscopic ? visLight : "moody low-key lighting, cold dim blue shadows, lack of bright fill light";
+                visAtmos = isMicroscopic ? visAtmos : "a melancholic atmosphere, isolated feel";
+                bgmPrompt = "melancholic slow string instruments, somber piano";
+                sfxPrompt = isMicroscopic ? "squishy wet sounds, slow heartbeat" : "faint cold breeze, distant hollow echo";
+            } else if (isScared) {
+                visLight = isMicroscopic ? "harsh warning red backlights, flickering strobe" : "flickering unstable light, harsh top lighting casting long shadows";
+                visAtmos = isMicroscopic ? "a terrifying disaster-movie atmosphere at microscopic scale" : "a terrifying, claustrophobic atmosphere";
+                bgmPrompt = "eerie high-pitched drone, fast erratic heartbeat rhythm, tension rising";
+                sfxPrompt = isMicroscopic ? "giant rumbling earthquake, massive splashing, chaotic bubbling" : "creaking wood, sudden sharp wind";
+                envDynamic = isMicroscopic ? "a giant wave of deadly chemical ointment crashing down like a tsunami" : envDynamic;
+                baseMotion = "Frantic shaky cam, fast violent crash zoom";
+            } else if (isFunny) {
+                visLight = "bright soft bounce lighting, playful highlights";
+                visAtmos = "a cheerful, bubbly, and slightly chaotic atmosphere";
+                bgmPrompt = "bouncy, quirky marimba or pizzicato strings";
+                sfxPrompt = isMicroscopic ? "funny squeaking, fast scrambling steps, cartoon boinks" : "cartoonish pop sounds, light squeaks";
+                baseMotion = "Fast comedic snap zoom";
+            }
+
+            let rawObjClean = rawObj.split(' ').slice(0,3).join(' ');
+            let cleanObjNameCap = rawObjClean.charAt(0).toUpperCase() + rawObjClean.slice(1);
+            
+            let titleIdeas = [];
+            if (isMicroscopic || isPOV) {
+                titleIdeas = [
+                    `POV: Detik-Detik ${cleanObjNameCap} Terkena Serangan Mematikan! 😱`,
+                    `RAHASIA KUKU: Curhatan ${cleanObjNameCap} Sebelum Hancur! 🦠`,
+                    `TOLONG! Begini Rasanya Jadi ${cleanObjNameCap} Saat Dikasih Obat! 😭`
+                ];
+            } else if(isSad) {
+                titleIdeas = [`POV: Aku Cuma ${cleanObjNameCap} yang Tersisih 😭`, `RAHASIA KELAM: Curhatan Terdalam ${cleanObjNameCap}!`, `Ternyata Begini Rasanya... (Kisah ${cleanObjNameCap})`];
+            } else if(isFunny) {
+                titleIdeas = [`POV: Kesalnya Jadi ${cleanObjNameCap} Tiap Hari! 😤`, `TOLONG! ${cleanObjNameCap} Ini Sudah Lelah 🤣`, `Kelakuan Asli ${cleanObjNameCap} Kalau Gak Ada Orang! 👀`];
+            } else {
+                titleIdeas = [`POV: Kehidupan Rahasia ${cleanObjNameCap} 🤯`, `Sisi Lain ${cleanObjNameCap} yang Wajib Kamu Tahu!`];
+            }
+
+            let awesomeTitle = titleIdeas[Math.floor(Math.random() * titleIdeas.length)];
+            let genCaption = `Pernah kepikiran nggak sih gimana rasanya jadi ${rawObj}? 🥺 Tonton sampai habis ya biar tau POV aslinya! Support terus konten edukasi & animasi unik ini dengan klik Like & Follow! ✨`;
+            let cleanObjTag = rawObj.split(' ')[0].replace(/[^a-zA-Z]/g, '');
+            let genHashtags = `#${cleanObjTag} #POVStory #AnimationStory #TalkingObject #Fyp`;
+
+            // 7. THEMATIC TYPOGRAPHY
+            let typoStyle = "bold, epic 3D floating typography text";
+            if (isSad) typoStyle = "weathered, broken 3D floating typography text with melancholic faded colors and subtle water droplets";
+            else if (isFunny) typoStyle = "bouncy, inflated balloon-like 3D floating typography text with comic outlines";
+            else if (isScared || isMicroscopic) typoStyle = "shivering, stretched, distorted 3D floating typography text with glowing toxic edges";
+
+            let result = {
+                title: awesomeTitle,
+                caption: genCaption,
+                hashtags: genHashtags,
+                masterCharacter: masterCharacterPrompt, 
+                coverVisualPrompt: `A master cinematic wide composition summarizing the entire emotional narrative of ${masterCharacterPrompt}. ${subjectPronoun} ${facialExpression}. The subject is dramatically placed within a deeply detailed ${locToken} environment that reflects its journey. Floating elegantly in the scene is a ${typoStyle} spelling out the exact text "${awesomeTitle}". The masterpiece is rendered in a ${stylePrompt} featuring ${visLight} and ${visAtmos}, capturing the absolute essence of the story in one ultra-detailed frame. ${ratioPrompt} --v 6.0`,
+                sections: []
+            };
+
+            let totalScenes = baseScenes + 2;
+            
+            let dialogHooks = [
+                `Hei, berhenti scroll! Pernah bayangin hidup jadi ${rawObjClean} sepertiku? Rasanya ${emotionStr} banget!`,
+                `Tunggu! Jangan di-skip! Begini rasanya jadi ${rawObjClean}... dengerin ceritaku bentar!`
+            ];
+            
+            if (isMicroscopic || isPOV) {
+                dialogHooks = [
+                    `TOLONG! Jangan di-skip! Kalian pikir enak jadi ${rawObjClean} yang nempel di kuku kalian?!`,
+                    `Hei manusia! Berhenti scroll! Ini adalah detik-detik terakhirku sebelum kalian kasih obat!`
+                ];
+            } else if(isFunny) {
+                dialogHooks = [`Berhenti scroll! Kalian pikir jadi ${rawObjClean} itu enak?! Lelah tau!`, `Heh, yang lagi nonton! Paham nggak sih rasanya jadi ${rawObjClean}?!`];
+            }
+
+            let contextDialogs = [
+                `Aku punya mimpi dan ingatan sendiri. Tapi sekarang... lihatlah kondisiku.`,
+                `Tiap hari aku cuma bisa diam, ngelihat dunia berjalan tanpa bisa berbuat banyak.`,
+                `Mungkin bagi kalian aku cuma benda pengganggu, tapi aku juga punya perasaan!`,
+                `Waktu memang cepat berlalu. Aku ingat saat semuanya masih baik-baik saja.`
+            ];
+            
+            let conflictDialogs = [
+                `Kadang aku mikir, apa salahku sampai harus melewati semua ini? Rasanya menyesakkan!`,
+                `Pengen banget ngerubah semuanya, tapi siapa yang mau peduli sama ${rawObjClean} sepertiku?`,
+                `Makin hari rasanya makin berat. Coba aja kalian rasain ada di posisiku walau sehari.`,
+                `Keadaan ini seakan ngasih tau kalau aku udah nggak diperhatikan lagi.`
+            ];
+
+            let climaxDialogs = [
+                `Seandainya aku bisa lari dan mewujudkan apa yang aku mau, aku pasti udah pergi dari sini!`,
+                `Tapi aku nggak nyerah! Suatu saat pasti ada keajaiban yang datang merubah segalanya!`,
+                `Aku cuma berharap suatu hari nanti, mimpiku bisa jadi kenyataan di luar sana.`,
+                `Biarpun begini, aku akan terus bertahan. Karena cerita ini belum selesai.`
+            ];
+
+            let ctaDialogs = [
+                `Gimana, nyesek kan lihat posisiku? Makanya hargai sekitarmu! Jangan lupa Like dan Follow!`,
+                `Semoga cerita POV ini ngasih tau kalian sisi lain kehidupanku. Dukung aku dengan klik Like & Follow!`,
+                `Sayangi apa yang kamu miliki! Tekan tombol Like dan Follow kalau kamu setuju!`
+            ];
+
+            const shuffle = (array) => array.sort(() => 0.5 - Math.random());
+            let ctxQueue = shuffle([...contextDialogs]);
+            let cflQueue = shuffle([...conflictDialogs]);
+            let clxQueue = shuffle([...climaxDialogs]);
+
+            for(let i=0; i<totalScenes; i++) {
+                let currentAngle = isMicroscopic ? "Extreme Microscopic Macro POV" : "Wide Shot (WS)";
+                let currentMotion = baseMotion;
+                let dialogText = "";
+                let audioInstruction = `[BGM]: ${bgmPrompt} | [SFX]: ${sfxPrompt}`;
+
+                if (i === 0) { // Hook
+                    currentAngle = isMicroscopic ? "Microscopic Extreme Close-Up (ECU) macro shot on the eyes and mouth" : "Extreme Close-Up (ECU) macro shot on the eyes and mouth";
+                    currentMotion = "Snap zoom in violently";
+                    dialogText = lang === "English" ? `Hey, stop scrolling! Imagine living as a ${rawObjClean}... it's terrifying!` : dialogHooks[Math.floor(Math.random() * dialogHooks.length)];
+                    audioInstruction = `[BGM]: Sudden bass drop, tension rising | [SFX]: Fast swoosh, loud heartbeat`;
+                } 
+                else if (i === totalScenes - 1) { // CTA
+                    currentAngle = isMicroscopic ? "Microscopic Medium Shot (MS)" : "Medium Shot (MS)";
+                    currentMotion = "Slow dolly out, gentle fade";
+                    dialogText = lang === "English" ? `Value what you have! Like and Follow if you agree!` : ctaDialogs[Math.floor(Math.random() * ctaDialogs.length)];
+                    audioInstruction = `[BGM]: Upbeat hopeful melody | [SFX]: Magic sparkle, pop sound`;
+                } 
+                else {
+                    let progress = i / (totalScenes - 2);
+                    if (progress <= 0.35) {
+                        currentAngle = isMicroscopic ? "Microscopic Wide POV" : "Medium Wide Shot (MWS)";
+                        currentMotion = "Slow tracking shot";
+                        dialogText = lang === "English" ? `I was living peacefully... until disaster struck.` : (ctxQueue.pop() || contextDialogs[0]);
+                    } else if (progress <= 0.7) {
+                        currentAngle = isMicroscopic ? "Frantic Microscopic Close-Up (CU)" : "Close-Up (CU)";
+                        currentMotion = "Violent shaky push in";
+                        dialogText = lang === "English" ? `It hurts feeling so helpless against this attack.` : (cflQueue.pop() || conflictDialogs[0]);
+                    } else {
+                        currentAngle = isMicroscopic ? "Microscopic Drone Orbit" : "Medium Close-Up (MCU)";
+                        currentMotion = "Dynamic fast orbit";
+                        dialogText = lang === "English" ? `I wish I could escape this nightmare.` : (clxQueue.pop() || climaxDialogs[0]);
+                    }
+                }
+
+                let t2i = `Cinematic ${currentAngle} of ${masterCharacterPrompt}. ${subjectPronoun} ${facialExpression}, seamlessly integrated into a deeply detailed ${locToken} background environment. The masterpiece is rendered in a ${stylePrompt} featuring ${visLight} and ${visAtmos}, ${envDynamic}. Dramatic composition. ${ratioPrompt} --v 6.0`;
+
+                let i2v = `CAMERA MOTION: ${currentMotion} tracking a ${currentAngle}. ${masterCharacterPrompt} breathes frantically and interacts with the deeply detailed ${locToken} background environment. LIGHTING & AMBIANCE: ${visLight}, ${visAtmos}. ${mouthPronoun} smoothly, perfectly lip-syncing to dialogue, conveying the emotional state. ENVIRONMENTAL DYNAMICS: Realistic physical interaction with the camera environment, ${envDynamic}.`;
+
+                result.sections.push({
+                    visualPromptT2I: t2i,
+                    visualPromptI2V: i2v,
+                    audioPrompt: audioInstruction,
+                    textContent: dialogText
+                });
+            }
+
+            return result;
+        }
+
+        document.getElementById('mainForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!isAiOn) {
+                showToast("⚠️ Silakan nyalakan mesin AI terlebih dahulu (Tombol Power di pojok kanan)!", true);
+                return;
+            }
+
+            initAudio();
+            const btn = document.getElementById('btn-submit');
+            const originalText = btn.innerHTML;
+            
+            const obj = document.getElementById('inputObject').value.trim();
+            const emo = document.getElementById('inputEmotion').value.trim();
+            const style = document.getElementById('inputStyle').value;
+            const ratio = document.getElementById('inputRatio').value;
+            const lang = document.getElementById('inputLanguage').value;
+            const baseScenes = parseInt(document.getElementById('inputScenes').value);
+
+            window.currentStoryMeta = { obj, emo, style, ratio, lang, totalScenes: baseScenes + 2 };
+
+            btn.disabled = true;
+            btn.innerHTML = `<svg class="animate-spin w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> MEMPROSES NASKAH...`;
+            
+            document.getElementById('output-container').innerHTML = `
+                <div class="py-20 flex flex-col items-center justify-center text-center">
+                    <img src="https://i.ibb.co.com/jZknH4JT/logo-fsd.png" onerror="this.style.display='none'" class="w-16 h-16 mb-4 animate-[spin_3s_linear_infinite] drop-shadow-lg rounded-full border border-pink-300">
+                    <h2 class="text-3xl md:text-5xl font-black font-default text-pink-500 dark:text-pink-400 tracking-widest text-center animate-pulse mb-4" style="text-shadow: 1px 1px 0px #fbcfe8, 2px 2px 0px #db2777, 3px 3px 5px rgba(0,0,0,0.2);">FUN STORY DIGITAL</h2>
+                    <p id="loadingProgressText" class="text-pink-500 font-bold animate-pulse text-[14px]">Menerjemahkan instruksi POV ke Logic AI...</p>
+                </div>
+            `;
+            document.getElementById('copy-all-btn').classList.add('hidden');
+            document.getElementById('status-text').classList.add('hidden');
+
+            const progressSteps = ["Meracik jalan cerita POV...", "Membangun prompt visual mikroskopik...", "Menulis dialog karakter POV...", "Finalisasi naskah siap tayang..."];
+            let stepIndex = 0;
+            if (loadingIntervalId) clearInterval(loadingIntervalId);
+            loadingIntervalId = setInterval(() => {
+                stepIndex = (stepIndex + 1) % progressSteps.length;
+                const textEl = document.getElementById('loadingProgressText');
+                if (textEl) textEl.textContent = progressSteps[stepIndex];
+            }, 1000);
+
+            setTimeout(() => {
+                try {
+                    const resJSON = generateProceduralAI(obj, emo, style, ratio, lang, baseScenes);
+                    clearInterval(loadingIntervalId);
+                    renderFinalUI(resJSON, style, ratio, lang);
+                    playSound('pop'); 
+                } catch (error) {
+                    clearInterval(loadingIntervalId);
+                    console.error("Error AI Engine:", error);
+                    document.getElementById('output-container').innerHTML = `
+                        <div class="py-16 text-center text-red-500 flex flex-col items-center">
+                            <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <h3 class="font-black text-[22px] mb-2 uppercase">Gagal Memproses Data</h3>
+                            <div class="bg-red-50 dark:bg-red-900/30 p-4 rounded-xl border border-red-200 dark:border-red-800 max-w-lg mx-auto text-left w-full shadow-inner">
+                                <p class="text-[14px] font-bold text-slate-700 dark:text-slate-300 break-words font-mono">${error.message || error}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }, 2500);
         });
 
-        function performCopy(text) {
+        function renderFinalUI(data, style, ratio, lang) {
+            const container = document.getElementById('output-container');
+            container.innerHTML = '';
+            latestOutput = `=== TALKING OBJECT AI ===\nStyle: ${style} | Ratio: ${ratio} | Lang: ${lang}\n\n`;
+
+            const coverHTML = `
+                <div class="bg-gradient-to-br from-pink-50 to-white dark:from-slate-800 dark:to-slate-900 p-5 rounded-2xl border-2 border-pink-400 mb-6 shadow-sm">
+                    <h4 class="font-black text-[14px] text-pink-600 uppercase mb-3 bg-pink-100 dark:bg-slate-700 inline-block px-3 py-1 rounded-full">🖼️ MAIN COVER / HOOK</h4>
+                    <div class="space-y-3">
+                        <div class="relative group">
+                            <label class="block text-[12px] font-bold text-slate-500 uppercase mb-1">JUDUL MINDBLOWING</label>
+                            <textarea id="ta-title" readonly class="w-full h-12 p-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-[16px] font-bold border border-slate-200 dark:border-slate-600 pr-20">${data.title}</textarea>
+                            ${btnCopyHTML}
+                        </div>
+                        <div class="relative group">
+                            <label class="block text-[12px] font-bold text-slate-500 uppercase mt-2 mb-1">PROMPT GAMBAR (T2I)</label>
+                            <textarea id="ta-cover-t2i" readonly class="w-full h-36 p-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-[14px] font-mono text-pink-700 dark:text-pink-400 border border-slate-200 dark:border-slate-600 pr-20">${data.coverVisualPrompt}</textarea>
+                            ${btnCopyHTML}
+                        </div>
+                    </div>
+                </div>`;
+            container.innerHTML += coverHTML;
+            latestOutput += `--- COVER ---\n[Prompt T2I]: ${data.coverVisualPrompt}\n\n`;
+
+            const masterCharHTML = `
+                <div class="bg-indigo-50 dark:bg-indigo-900/20 p-5 rounded-2xl border-2 border-indigo-300 dark:border-indigo-700 mb-6 shadow-sm relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 opacity-10 dark:opacity-20">
+                        <svg class="w-40 h-40 text-indigo-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                    </div>
+                    <h4 class="font-black text-[14px] text-indigo-700 dark:text-indigo-300 uppercase mb-3 bg-indigo-100 dark:bg-indigo-800/50 inline-block px-3 py-1 rounded-full relative z-10">🧬 KODE KARAKTER KONSISTEN (MASTER REF)</h4>
+                    <div class="relative group z-10">
+                        <label class="block text-[12px] font-bold text-slate-500 uppercase mb-1">GUNAKAN SEBAGAI CHARACTER REFERENCE LINTAS SCENE</label>
+                        <textarea id="ta-master-char" readonly class="w-full h-16 p-3 bg-white dark:bg-slate-800 rounded-xl text-[14px] font-mono text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-600 pr-20 shadow-inner">${data.masterCharacter}</textarea>
+                        ${btnCopyHTML}
+                    </div>
+                </div>`;
+            container.innerHTML += masterCharHTML;
+            latestOutput += `--- MASTER CHARACTER REFERENCE ---\n${data.masterCharacter}\n\n`;
+
+            if (data.sections && data.sections.length > 0) {
+                data.sections.forEach((sec, idx) => {
+                    let sceneLabel = `BAGIAN ${idx + 1}`;
+                    let badgeColor = `bg-pink-200 dark:bg-pink-900 text-pink-800 dark:text-pink-100`;
+
+                    if (idx === 0) {
+                        sceneLabel = `SCENE 1 (HOOK 3 DETIK)`;
+                        badgeColor = `bg-rose-200 dark:bg-rose-900 text-rose-800 dark:text-rose-100`;
+                    } else if (idx === data.sections.length - 1) {
+                        sceneLabel = `SCENE ${idx + 1} (CALL TO ACTION)`;
+                        badgeColor = `bg-purple-200 dark:bg-purple-900 text-purple-800 dark:text-purple-100`;
+                    } else {
+                        sceneLabel = `SCENE ${idx + 1} (KONFLIK CERITA)`;
+                    }
+
+                    let sceneHTML = `<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 mb-4 relative">
+                        ${idx < data.sections.length - 1 ? '<div class="absolute left-8 -bottom-4 w-0.5 h-4 bg-pink-200 dark:bg-slate-600 z-0"></div>' : ''}
+                        <h4 class="font-black text-[12px] uppercase mb-3 inline-block px-3 py-1 rounded-full ${badgeColor}">${sceneLabel}</h4>
+                        <div class="space-y-4">
+                            <div class="relative group">
+                                <label class="block text-[12px] font-bold text-slate-500 uppercase mb-1">PROMPT GAMBAR (T2I)</label>
+                                <textarea id="ta-t2i-${idx}" readonly class="w-full h-28 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[14px] font-mono text-pink-700 dark:text-pink-400 border border-slate-200 dark:border-slate-700 pr-20">${sec.visualPromptT2I}</textarea>
+                                ${btnCopyHTML}
+                            </div>
+                            <div class="relative group">
+                                <label class="block text-[12px] font-bold text-slate-500 uppercase mb-1">PROMPT VIDEO (I2V)</label>
+                                <textarea id="ta-i2v-${idx}" readonly class="w-full h-28 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[14px] font-mono text-purple-600 dark:text-purple-400 border border-slate-200 dark:border-slate-700 pr-20">${sec.visualPromptI2V}</textarea>
+                                ${btnCopyHTML}
+                            </div>
+                            <div class="relative group border-2 border-emerald-100 dark:border-emerald-800 rounded-xl p-3 bg-emerald-50/50 dark:bg-emerald-900/10">
+                                <label class="block text-[12px] font-black text-emerald-600 dark:text-emerald-400 uppercase mb-1">🔊 AUDIO & SFX</label>
+                                <textarea id="ta-audio-${idx}" readonly class="w-full h-10 p-2 bg-transparent text-[13px] font-mono text-emerald-700 dark:text-emerald-300 pr-20 outline-none resize-none">${sec.audioPrompt}</textarea>
+                                ${btnCopyHTML}
+                            </div>
+                            <div class="relative group mt-2 pt-4 border-t border-slate-100 dark:border-slate-700">
+                                <div class="flex justify-between items-end mb-1 mt-2">
+                                    <label class="block text-[12px] font-bold text-slate-500 uppercase mb-1">TEKS / DIALOG KONTEN</label>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 bg-blue-100 text-blue-700 rounded">Max 10s</span>
+                                </div>
+                                <textarea id="ta-dialog-${idx}" readonly class="w-full h-24 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl text-[15px] font-bold text-slate-800 dark:text-slate-200 border border-blue-200 dark:border-blue-800 pr-32">${sec.textContent}</textarea>
+                                ${btnDialogActionHTML}
+                            </div>
+                        </div></div>`;
+                    
+                    container.innerHTML += sceneHTML;
+                    latestOutput += `--- ${sceneLabel} ---\n[Prompt T2I]: ${sec.visualPromptT2I}\n[Prompt I2V]: ${sec.visualPromptI2V}\n[Audio]: ${sec.audioPrompt}\n[Dialog]: "${sec.textContent}"\n\n`;
+                });
+            }
+
+            const metaHTML = `
+                <div class="bg-pink-100 dark:bg-slate-700/80 p-5 rounded-2xl border border-pink-200 dark:border-slate-600 mb-6 mt-4">
+                    <h4 class="font-bold text-[16px] text-pink-800 dark:text-pink-200 uppercase mb-3">📱 INFO POSTINGAN / COPYWRITING</h4>
+                    <div class="space-y-3">
+                        <div class="relative group">
+                            <label class="block text-[12px] font-bold text-slate-500 uppercase mb-1">CAPTION</label>
+                            <textarea id="ta-caption" readonly class="w-full h-24 p-3 bg-white dark:bg-slate-800 rounded-xl text-[14px] text-slate-700 dark:text-slate-300 font-bold pr-20">${data.caption}</textarea>
+                            ${btnCopyHTML}
+                        </div>
+                        <div class="relative group">
+                            <label class="block text-[12px] font-bold text-slate-500 uppercase mt-2 mb-1">HASHTAGS</label>
+                            <textarea id="ta-hashtags" readonly class="w-full h-12 p-3 bg-white dark:bg-slate-800 rounded-xl text-[14px] text-blue-600 dark:text-blue-400 font-bold pr-20">${data.hashtags}</textarea>
+                            ${btnCopyHTML}
+                        </div>
+                    </div>
+                </div>`;
+            container.innerHTML += metaHTML;
+            latestOutput += `[CAPTION]: ${data.caption}\n[HASHTAGS]: ${data.hashtags}\n\n`;
+
+            const statusEl = document.getElementById('status-text');
+            statusEl.textContent = `✅ SUKSES MERACIK ${data.sections.length} SCENE!`;
+            statusEl.classList.remove('hidden');
+            document.getElementById('copy-all-btn').classList.remove('hidden');
+        }
+
+        function copyText(btnElement) {
+            const container = btnElement.closest('.relative');
+            const textarea = container.querySelector('textarea');
+            if (textarea) {
+                performCopy(textarea.value, "Tersalin ke clipboard!");
+                const originalHTML = btnElement.innerHTML;
+                const originalClass = btnElement.className;
+                
+                btnElement.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> COPIED!`;
+                btnElement.className = "absolute top-2 right-2 flex items-center gap-1.5 p-1.5 px-2.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-green-200 dark:border-green-800 opacity-100 z-10";
+                
+                if(btnElement.parentElement.classList.contains('gap-1')) {
+                   btnElement.className = "flex items-center gap-1.5 p-1.5 px-2.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-green-200 dark:border-green-800 opacity-100 z-10";
+                }
+
+                setTimeout(() => {
+                    btnElement.innerHTML = originalHTML;
+                    btnElement.className = originalClass;
+                }, 2000);
+            }
+        }
+
+        function toggleEdit(btnElement) {
+            const container = btnElement.closest('.relative');
+            const textarea = container.querySelector('textarea');
+            const originalClass = btnElement.className;
+
+            if (textarea.hasAttribute('readonly')) {
+                textarea.removeAttribute('readonly');
+                textarea.focus();
+                textarea.classList.add('ring-2', 'ring-blue-400');
+                btnElement.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> SAVE`;
+                btnElement.className = "flex items-center gap-1.5 p-1.5 px-2.5 bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-yellow-200 dark:border-yellow-800 opacity-100 z-10";
+            } else {
+                textarea.setAttribute('readonly', 'true');
+                textarea.classList.remove('ring-2', 'ring-blue-400');
+                btnElement.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 21v-8H7v8M7 3v5h8"></path></svg> SAVED`;
+                btnElement.className = "flex items-center gap-1.5 p-1.5 px-2.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-green-200 dark:border-green-800 opacity-100 z-10";
+                setTimeout(() => { btnElement.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg> EDIT`; btnElement.className = originalClass; }, 2000);
+            }
+        }
+
+        // Copy All Data functionality
+        document.getElementById('copy-all-btn').addEventListener('click', () => {
+            if (!latestOutput) return;
+            const btnElement = document.getElementById('copy-all-btn');
+            const originalHTML = btnElement.innerHTML;
+            const originalClass = btnElement.className;
+            performCopy(latestOutput, "Semua naskah berhasil disalin!");
+            btnElement.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> COPIED!`;
+            btnElement.className = "flex items-center gap-1.5 p-1.5 px-2.5 bg-green-100 hover:bg-green-200 dark:bg-green-900/40 dark:hover:bg-green-800 text-green-700 dark:text-green-400 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-sm border border-green-200 dark:border-green-800 ml-auto opacity-100";
+            setTimeout(() => { btnElement.innerHTML = originalHTML; btnElement.className = originalClass; }, 2000);
+        });
+
+        function performCopy(text, successMsg) {
             const temp = document.createElement('textarea');
             temp.value = text; document.body.appendChild(temp); temp.select();
-            document.execCommand('copy'); document.body.removeChild(temp);
-            showToast("Berhasil Dicopy!");
+            try { document.execCommand('copy'); showToast(successMsg); } catch(e){}
+            document.body.removeChild(temp);
         }
 
-        const btnCopyHTML = (val) => `<button onclick="performCopy('${val.replace(/'/g, "\\'")}')" class="absolute top-1 right-1 p-1 px-2 bg-pink-50 text-pink-500 border border-pink-100 rounded text-[9px] font-black hover:bg-pink-100 z-10 uppercase">Copy</button>`;
-
-        function renderOutput(data) {
-            let htmlContent = `
-                <div class="border border-pink-100 dark:border-slate-700 rounded-3xl p-6 bg-white/40 dark:bg-slate-800/40 mb-8 shadow-sm">
-                    <h4 class="font-black text-[12px] text-pink-600 mb-4 uppercase flex items-center gap-1">📱 INFO POSTINGAN</h4>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="relative text-left"><label class="block text-[10px] font-bold text-slate-400 mb-1">CAPTION</label><textarea readonly class="w-full h-24 p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] resize-none">${data.caption}</textarea>${btnCopyHTML(data.caption)}</div>
-                        <div class="relative text-left"><label class="block text-[10px] font-bold text-slate-400 mb-1">HASHTAGS</label><textarea readonly class="w-full h-24 p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[12px] text-pink-600 font-bold resize-none">${data.hashtags}</textarea>${btnCopyHTML(data.hashtags)}</div>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-800 border border-pink-200 dark:border-slate-700 rounded-[2.5rem] p-6 shadow-sm relative overflow-hidden text-left">
-                    <h4 class="font-black text-[13px] text-pink-600 mb-4 uppercase tracking-tighter">🖼️ MAIN COVER / HOOK VISUAL (AI ART)</h4>
-                    <div class="flex flex-col md:flex-row gap-6">
-                        <div class="w-full md:w-1/3 h-[300px] bg-slate-50 dark:bg-slate-900 rounded-3xl overflow-hidden relative shrink-0">
-                            <img id="cover-img" class="w-full h-full object-cover transition-opacity duration-700 opacity-0">
-                            <div id="cover-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-900"><div class="w-6 h-6 border-2 border-pink-500 border-t-transparent rounded-full animate-spin"></div></div>
-                        </div>
-                        <div class="flex-1 space-y-4">
-                            <div class="relative"><label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase">T2I Prompt</label><textarea readonly class="w-full h-24 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[11px] font-mono resize-none">${data.coverVisualPrompt}</textarea>${btnCopyHTML(data.coverVisualPrompt)}</div>
-                            <div class="relative"><label class="block text-[10px] font-bold text-slate-400 mb-1 uppercase">Floating Title</label><textarea readonly class="w-full h-12 p-3 bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400 font-black text-[16px] rounded-xl resize-none uppercase">${data.title}</textarea></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <h4 class="font-black text-[14px] text-slate-400 text-center uppercase tracking-widest py-4 border-b border-pink-100 dark:border-slate-800">--- ALUR NASKAH ---</h4>
-            `;
-
-            data.sections.forEach((sec, i) => {
-                htmlContent += `
-                <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] p-6 shadow-sm text-left">
-                    <h4 class="font-black text-[11px] text-slate-400 mb-4 uppercase text-center">SCENE ${i+1}</h4>
-                    <div class="space-y-4">
-                        <div class="relative"><label class="block text-[10px] font-bold text-slate-400 mb-1">PROMPT VISUAL</label><textarea readonly class="w-full h-16 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[11px] font-mono resize-none">${sec.visualPromptT2I}</textarea>${btnCopyHTML(sec.visualPromptT2I)}</div>
-                        <div class="relative"><label class="block text-[10px] font-bold text-slate-400 mb-1">DIALOG / NASKAH</label><textarea readonly class="w-full h-20 p-3 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl text-[13px] font-bold italic resize-none">"${sec.textContent}"</textarea>${btnCopyHTML(sec.textContent)}</div>
-                    </div>
-                </div>`;
-            });
-
-            container.innerHTML = htmlContent;
-        }
-
-        function showToast(msg) {
+        function showToast(message = "Tersalin ke clipboard!", isError = false) {
             const t = document.getElementById('toast');
-            document.getElementById('toastMessage').innerText = msg;
-            t.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 2500);
+            document.getElementById('toastMessage').innerText = message;
+            
+            if(isError) {
+                t.classList.remove('bg-gray-800');
+                t.classList.add('bg-red-600');
+                t.querySelector('svg').outerHTML = `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                t.classList.add('bg-gray-800');
+                t.classList.remove('bg-red-600');
+                t.querySelector('svg').outerHTML = `<svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+            }
+
+            t.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3000);
         }
     </script>
 </body>
